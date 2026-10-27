@@ -1,6 +1,6 @@
 # stock
 # 共通部分（ports・seccomp・claude-home・共通プラグイン・CLAUDE.md・hook・agy 設定・共通 env・Orca/SSH）は
-# ../../container/base.yml にある。ここは stock 固有の差分だけ。
+# ../../.container/base.yml にある。ここは stock 固有の差分だけ。
 # packages/claude-env を COPY するので build の context はリポジトリ直下（..）。
 
 name: stock
@@ -8,7 +8,7 @@ name: stock
 services:
   node:
     extends:
-      file: ../../container/base.yml
+      file: ../../.container/base.yml
       service: node
     container_name: stock
     build:
