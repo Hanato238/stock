@@ -53,3 +53,4 @@ services:
 # extends ではトップレベルの volumes が継承されないため必須。
 volumes:
   claude-home:
+  gemini-home:
