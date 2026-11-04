@@ -96,6 +96,10 @@
         {
           "name": "ANTIGRAVITY_API_KEY",
           "mode": "deny"
+        },
+        {
+          "name": "GH_TOKEN",
+          "mode": "deny"
         }
       ]
     }
