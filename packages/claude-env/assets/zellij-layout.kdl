@@ -41,10 +41,9 @@ layout {
         }
     }
 
-    tab name="claude" {
-        pane command="claude" close_on_exit=true {
-            args "--permission-mode" "auto"
-        }
+    // claude / agy は自動で起動しない。必要なときにシェルから起動する。
+    tab name="shell" {
+        pane
         floating_panes {
             pane command="bash" {
                 args "-c" "while true; do yazi; done"
@@ -55,8 +54,5 @@ layout {
                 name "filetree"
             }
         }
-    }
-    tab name="agy" {
-        pane command="agy" close_on_exit=true
     }
 }

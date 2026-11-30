@@ -79,10 +79,6 @@
         "@googlemaps/code-assist-mcp@latest"
       ]
     },
-    "gemini-notebook-mcp": {
-      "command": "notebooklm-mcp",
-      "args": []
-    },
     "everything": {
       "command": "npx",
       "args": ["-y", "@modelcontextprotocol/server-everything"]

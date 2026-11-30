@@ -1,0 +1,10 @@
+# Orca 用のリポジトリ設定。接続先は devcontainer（SSH target: stock、/workspace）。
+# worktree の作成先は Orca の設定で /workspace/.worktrees にする（.git/info/exclude 済み。/home/node はコンテナの作り直しで消える）。
+scripts:
+  # 新しい worktree には .venv が無いので、ir-evaluator の依存を入れる（uv.lock どおり）。
+  setup: cd ir-evaluator && uv sync
+defaultTabs:
+  - title: claude
+    command: claude
+  - title: shell
+    command: bash
