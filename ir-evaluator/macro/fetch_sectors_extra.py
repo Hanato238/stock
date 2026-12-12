@@ -25,10 +25,10 @@ fetch_sectors.py は5タブそれぞれの代表1系列に用途を絞ってい�
 
 from __future__ import annotations
 
-from .boj import BojClient, boj_month_to_iso
-from .estat import EstatClient, estat_month_to_iso
+from .sources.boj import BojClient, boj_month_to_iso
+from .sources.estat import EstatClient, estat_month_to_iso
 from .fetch_cpi import CPI_CAT01_CORE, CPI_STATS_DATA_ID, CPI_TAB_INDEX
-from .fred import Observation
+from .sources.fred import Observation
 from .store import SeriesData
 
 # ==========================================================================

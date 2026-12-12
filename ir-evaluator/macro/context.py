@@ -14,7 +14,7 @@ import argparse
 from dataclasses import dataclass
 from datetime import date, timedelta
 
-from .fred import Observation
+from .sources.fred import Observation
 from .store import SeriesData, load_bundle
 
 _OVERALL_FILENAME = "overall.json"

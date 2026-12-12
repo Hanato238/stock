@@ -124,7 +124,7 @@ def test_macro_premise_groups_indicators_by_tab_and_quotes_sector_narrative_once
 def test_macro_premise_appends_latest_value_when_sector_series_available(monkeypatch, bundle):
     from macro import indicators as macro_indicators
     from macro import narrative as macro_narrative
-    from macro.fred import Observation
+    from macro.sources.fred import Observation
     from macro.store import SeriesData
 
     monkeypatch.setattr(macro_narrative, "load_narratives", lambda: None)

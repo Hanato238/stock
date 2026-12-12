@@ -14,8 +14,8 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass
 
-from .estat import EstatClient, estat_month_to_iso
-from .fred import FredClient, Observation
+from .sources.estat import EstatClient, estat_month_to_iso
+from .sources.fred import FredClient, Observation
 from .store import SeriesData
 
 CI_DI_STATS_DATA_ID = "0003446461"

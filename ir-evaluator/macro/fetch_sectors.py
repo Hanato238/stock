@@ -17,9 +17,9 @@ data/macro/sectors.json へ保存する。
 
 from __future__ import annotations
 
-from .boj import BojClient, boj_month_to_iso
-from .estat import EstatClient, estat_month_to_iso
-from .fred import Observation
+from .sources.boj import BojClient, boj_month_to_iso
+from .sources.estat import EstatClient, estat_month_to_iso
+from .sources.fred import Observation
 from .store import SeriesData
 
 # --------------------------------------------------------------------------

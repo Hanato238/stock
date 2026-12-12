@@ -3,7 +3,7 @@
 import pytest
 
 from macro import narrative
-from macro.fred import Observation
+from macro.sources.fred import Observation
 from macro.narrative import (
     MacroNarrative,
     NarrativeError,

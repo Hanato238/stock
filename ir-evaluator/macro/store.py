@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
-from .fred import Observation
+from .sources.fred import Observation
 
 # リポジトリ直下の data/macro/ を既定の保存先にする。
 _DEFAULT_DIR = Path(__file__).resolve().parent.parent / "data" / "macro"

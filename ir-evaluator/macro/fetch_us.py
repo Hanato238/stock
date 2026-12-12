@@ -11,7 +11,7 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass
 
-from .fred import FredClient
+from .sources.fred import FredClient
 from .store import SeriesData
 
 
