@@ -1,0 +1,61 @@
+# マクロ経済モニター（ir-evaluator/data/macro/*）を毎日更新してコミットする。
+# 実行単位は `python -m macro.refresh`（ir-evaluator/macro/refresh.py）。
+# 必要な Secrets: FRED_API_KEY / ESTAT_APP_ID / GOOGLE_API_KEY
+name: macro-refresh
+
+on:
+  schedule:
+    - cron: "0 22 * * *" # UTC 22:00 = 日本時間 7:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: macro-refresh
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: ir-evaluator
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # onnxruntime（chromadb の依存）に 3.15 の wheel がないため 3.13 に固定する
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+
+      - run: uv sync --frozen
+
+      # 1 ステップが失敗すると終了コード 1 になるが、成功したステップの結果はコミットしたいので止めない
+      - id: refresh
+        continue-on-error: true
+        run: uv run python -m macro.refresh
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          ESTAT_APP_ID: ${{ secrets.ESTAT_APP_ID }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+
+      - name: Commit updated data
+        run: |
+          if [ -z "$(git status --porcelain data/macro)" ]; then
+            echo "変更なし"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/macro
+          git commit -m "macro: 日次更新 $(TZ=Asia/Tokyo date +%F)"
+          git push
+
+      - name: Fail if any refresh step failed
+        if: steps.refresh.outcome == 'failure'
+        run: |
+          echo "macro.refresh の一部のステップが失敗しました（上のログの [FAIL] を参照）"
+          exit 1

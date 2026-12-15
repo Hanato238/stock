@@ -123,6 +123,7 @@
 - [ ] オンデマンドフロー実装（「〇〇社を評価」→ レポート返却）
 - [ ] ウォッチリスト管理（JSON or SQLite）
 - [ ] バッチ処理スケジューラ（cron または Cloud Scheduler）
+  - [x] マクロ更新のみ先行: GitHub Actions（`.github/workflows/macro-refresh.yml`）で `macro.refresh` を毎日 7:00 JST に実行し、`data/macro/*` をコミット（2026-12-15）。更新頻度は週次 → 日次に変更（PC 非依存・日経平均等の市場データを毎日反映するため）。Secrets: FRED_API_KEY / ESTAT_APP_ID / GOOGLE_API_KEY
 - [ ] エラーハンドリング・リトライ
 
 ## Phase 4.5: マクロ経済データ取り込み（設計確定 2026-08-27）
@@ -143,7 +144,7 @@
 - [ ] e-Stat/日銀取得（業種別DI・業種別IIP）← industry_map entries とソフト依存
 - [x] build_macro_context(fiscal_period, industry_key)（macro/context.py。決算期環境＋足元環境を併記、YoY算出。金利は差分%pt・他は変化率%。閏/データ範囲外も検証済 2026-08-27）
 - [ ] Phase4評価プロンプトへ接続（context.pyの出力を評価プロンプト冒頭に前置）
-- [ ] 更新: 手動始動 → Phase5でcron/Schedulerへ昇格
+- [x] 更新: 手動始動 → GitHub Actions で日次実行（2026-12-15、Phase 5 参照）
 
 ## Phase 4.6: マクロ経済ページと個別株評価ページの分離（設計確定 2026-08-31）
 
@@ -505,7 +506,7 @@
    PDF等11指標）
 4. **業種別DI/IIP追加**（項目2に依存）
 5. **Phase 1: インフラ**（Phase 4 が動いてから）
-6. **マクロ更新の自動化**（cron/Scheduler、`macro.refresh` を実行単位に）
+6. ~~**マクロ更新の自動化**（cron/Scheduler、`macro.refresh` を実行単位に）~~ → GitHub Actions で日次実行に実装済み（2026-12-15）。master マージ後に workflow_dispatch で初回確認が必要
 
 ### 既知のブロッカー / 依存
 - rag/ entries 投入は依存なしで即着手可（最も前進効果が大きい）
