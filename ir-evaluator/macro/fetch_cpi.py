@@ -10,8 +10,8 @@
 
 from __future__ import annotations
 
-from .estat import EstatClient, estat_month_to_iso
-from .fred import Observation
+from .sources.estat import EstatClient, estat_month_to_iso
+from .sources.fred import Observation
 from .store import SeriesData
 
 CPI_STATS_DATA_ID = "0003427113"

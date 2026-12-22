@@ -21,7 +21,7 @@ from dataclasses import dataclass
 import requests
 
 from .fetch_cpi import fetch_cpi
-from .fred import FredClient
+from .sources.fred import FredClient
 from .store import SeriesData, save_bundle
 
 _DEFAULT_START = "2015-01-01"
@@ -39,7 +39,7 @@ class IndicatorSpec:
 
 # FRED 全体系 3 指標。series_id は現行維持されている系列を実地検証済み（2026-08-27）。
 # CPI は FRED の日本「月次指数」系列が OECD MEI 打ち切りで現行維持されていないため、
-# 総務省 e-Stat（月次・現行の一次ソース）へ移管した（macro/estat.py, macro/fetch_cpi.py）。
+# 総務省 e-Stat（月次・現行の一次ソース）へ移管した（macro/sources/estat.py, macro/fetch_cpi.py）。
 OVERALL_INDICATORS: tuple[IndicatorSpec, ...] = (
     IndicatorSpec(
         key="usd_jpy",

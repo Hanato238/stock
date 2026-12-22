@@ -3,7 +3,6 @@
 import pytest
 
 from macro import narrative
-from macro.fred import Observation
 from macro.narrative import (
     MacroNarrative,
     NarrativeError,
@@ -18,6 +17,7 @@ from macro.narrative import (
     save_narratives,
     save_sector_narratives,
 )
+from macro.sources.fred import Observation
 from macro.store import SeriesData
 
 
