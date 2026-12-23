@@ -21,6 +21,9 @@
     },
     {
       "serverName": "github"
+    },
+    {
+      "serverName": "agy-bridge"
     }
   ],
   "enabledMcpjsonServers": [
@@ -29,7 +32,8 @@
     "sequential-thinking",
     "fetch",
     "git",
-    "github"
+    "github",
+    "agy-bridge"
   ],
   "permissions": {
     "disableBypassPermissionsMode": "disable",
