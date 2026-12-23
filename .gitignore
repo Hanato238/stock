@@ -35,3 +35,6 @@ ir-evaluator/uv.lock
 # Claude Code の引き継ぎメモ（/handoff skill が書き、SessionStart hook が読む）
 .claude/handoff.md
 .claude/handoff.prev.md
+
+# 設定の依頼と結果（運用のやりとり。台帳はホストの supervisor/config-requests/ledger.json）
+.agents/requests/
