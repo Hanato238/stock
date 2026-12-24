@@ -35,6 +35,9 @@ def _stub_all_steps(monkeypatch, *, overall_ok: bool = True):
     monkeypatch.setattr(refresh, "save_bundle", lambda series, filename: f"/tmp/{filename}")
     monkeypatch.setattr(refresh, "load_macro_bundle", lambda **k: object())
     monkeypatch.setattr(refresh, "save_report", lambda bundle: "/tmp/report.html")
+    # 実 data/macro/ に履歴を書かない
+    monkeypatch.setattr(refresh, "archive_current", lambda: None)
+    monkeypatch.setattr(refresh, "append_log", lambda results, archived: None)
 
     if overall_ok:
         monkeypatch.setattr(refresh, "fetch_overall", lambda **k: (["overall"], []))

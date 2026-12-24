@@ -30,6 +30,11 @@ services:
             && apt-get install -y --no-install-recommends google-cloud-cli \
             && rm -rf /var/lib/apt/lists/*
 
+        # Python 3.13 - ir-evaluator の onnxruntime（chromadb の依存）に cp315 の wheel がないため。
+        # ベースの 3.15 と同じ /opt/uv-python に置き、ENV で uv run --python 3.13 から見つかるようにする。
+        ENV UV_PYTHON_INSTALL_DIR=/opt/uv-python
+        RUN uv python install 3.13 && chmod -R a+rX /opt/uv-python
+
         # markitdown (uv tool) - IR PDF を Markdown に変換してローカルで直接解析するため
         RUN UV_TOOL_DIR=/opt/uv-tools UV_TOOL_BIN_DIR=/usr/local/bin uv tool install "markitdown[pdf]"
 
@@ -46,6 +51,8 @@ services:
       - ..:/workspace:cached
       - .:/workspace/.devcontainer:ro
       - ../.mcp.json:/workspace/.mcp.json:ro
+      # agy の MCP。.mcp.json と同じく workspace の .container/mcp/render.mjs が生成する（コンテナでは書かせない）。
+      - ../.agents/mcp_config.json:/workspace/.agents/mcp_config.json:ro
       - ./managed-settings.json:/etc/claude-code/managed-settings.json:ro
     environment:
       - GITHUB_MCP_PAT=${GITHUB_MCP_PAT_STOCK}

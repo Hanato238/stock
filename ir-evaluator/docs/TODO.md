@@ -383,6 +383,9 @@
 - 作業ツリー全体が CRLF 化して全ファイル modified 表示になっていた問題を、`.gitattributes`（`* text=auto eol=lf`）を追加して解消。既存ファイルを LF へ renormalize（内容変更なし）。
 - `.claude/settings.local.json`（マシンローカル設定）を `.gitignore` に追加。
 
+**マクロ履歴の保存（2026-12-23）**
+- `macro/archive.py` を追加。`macro.refresh` が上書き前の `data/macro/` を `history/<report.html 生成日>/` に保存（同日分はスキップ、`--no-archive` で無効）し、実行結果を `history/log.jsonl` に追記する。テストは `tests/test_archive.py`。
+
 ### 現在地（フェーズ別ステータス）
 
 | Phase | 状態 | 補足 |

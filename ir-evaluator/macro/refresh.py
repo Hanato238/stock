@@ -18,6 +18,10 @@
 チャート用に直近1年程度、という設計が元々異なるため、共通の `--start` 1本にまとめてしまうと
 `us` 側が意図せず10年分に膨れ上がる。実際に一度その事故で `data/macro/us.json` が肥大化した
 ため、ステップごとに独立したオプションへ分離した）。
+
+履歴: 全ステップの前に、上書き前の data/macro/ を `data/macro/history/<日付>/` へ保存する
+（`archive` ステップ。`--no-archive` で無効化。同日分があれば保存しない）。全ステップ後に
+実行結果を `history/log.jsonl` へ1行追記する（`--no-archive` でも書く。失敗しても例外にしない）。
 """
 
 from __future__ import annotations
@@ -26,7 +30,9 @@ import argparse
 import sys
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 
+from .archive import append_log, archive_current
 from .fetch import fetch_overall
 from .fetch_cpi import fetch_cpi
 from .fetch_jp_market import fetch_ci_di, fetch_jp_market
@@ -102,7 +108,15 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--ci-di-start-year", default="2024", help="japan_market の CI/DI 取得開始年")
     parser.add_argument("--market-start", default="2025-08-01", help="japan_market の日経平均等 取得開始日")
     parser.add_argument("--model", default=None, help="読み方・総合見立て・分野解説に使うモデル")
+    parser.add_argument("--no-archive", action="store_true", help="更新前の data/macro/ を history/ へ保存しない")
     args = parser.parse_args(argv)
+
+    archived: list[Path | None] = []
+
+    def _step_archive() -> str:
+        dest = archive_current()
+        archived.append(dest)
+        return str(dest) if dest else "保存対象なし（report.html なし）"
 
     steps: list[tuple[str, Callable[[], str]]] = [
         ("japan_market", lambda: _step_japan_market(args.ci_di_start_year, args.market_start)),
@@ -112,8 +126,14 @@ def main(argv: list[str] | None = None) -> None:
         ("sectors_extra", lambda: _step_sectors_extra()),
         ("report", lambda: _step_report(args.model)),
     ]
+    if not args.no_archive:
+        steps.insert(0, ("archive", _step_archive))
 
     results = [_run_step(name, fn) for name, fn in steps]
+    try:
+        append_log(results, archived[0] if archived else None)
+    except Exception as e:  # ログ書き込みの失敗で更新結果を握りつぶさない
+        print(f"[WARN] history/log.jsonl の追記に失敗: {type(e).__name__}: {e}")
 
     print("\n=== マクロ更新パイプライン 結果 ===")
     for r in results:
