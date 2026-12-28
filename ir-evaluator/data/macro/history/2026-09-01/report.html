@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>日米マクロ経済モニター</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #EBEFEC; --grid-line: rgba(22, 35, 42, 0.05); --surface: #FFFFFF; --surface-alt: #F3F6F4;
+    --ink: #16232A; --ink-muted: #55666C; --ink-faint: #8B9A9C; --border: #D7DFDA; --border-strong: #B9C6C0;
+    --accent: #1F4A5C; --accent-soft: #E4EBEA; --on-accent: #FFFFFF;
+    --risk-low: #3C7A57; --risk-low-soft: #E4EFE7; --risk-mid: #A8792B; --risk-mid-soft: #F3EADA;
+    --risk-high: #A63B33; --risk-high-soft: #F3E1DD;
+    --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a; --chart-grid: #D7DFDA;
+    --shadow: 0 1px 2px rgba(22, 35, 42, 0.06), 0 6px 20px -12px rgba(22, 35, 42, 0.18);
+    --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Georgia", serif;
+    --sans: "Hiragino Sans", "Yu Gothic Medium", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10161A; --grid-line: rgba(231, 233, 229, 0.045); --surface: #182028; --surface-alt: #1D2731;
+      --ink: #E9EDE9; --ink-muted: #A6B3B2; --ink-faint: #6E7C7C; --border: #2B3640; --border-strong: #3B4A54;
+      --accent: #7FA9BE; --accent-soft: #223440; --on-accent: #0F1A20;
+      --risk-low: #74B893; --risk-low-soft: #1E2E24; --risk-mid: #D2AC5F; --risk-mid-soft: #332A19;
+      --risk-high: #DE8579; --risk-high-soft: #35211D;
+      --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --chart-grid: #2B3640;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -16px rgba(0, 0, 0, 0.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10161A; --grid-line: rgba(231, 233, 229, 0.045); --surface: #182028; --surface-alt: #1D2731;
+    --ink: #E9EDE9; --ink-muted: #A6B3B2; --ink-faint: #6E7C7C; --border: #2B3640; --border-strong: #3B4A54;
+    --accent: #7FA9BE; --accent-soft: #223440; --on-accent: #0F1A20;
+    --risk-low: #74B893; --risk-low-soft: #1E2E24; --risk-mid: #D2AC5F; --risk-mid-soft: #332A19;
+    --risk-high: #DE8579; --risk-high-soft: #35211D;
+    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --chart-grid: #2B3640;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -16px rgba(0, 0, 0, 0.5);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: repeating-linear-gradient(0deg, var(--grid-line) 0, var(--grid-line) 1px, transparent 1px, transparent 32px), var(--bg);
+    color: var(--ink); font-family: var(--sans); line-height: 1.8; -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 920px; margin: 0 auto; padding: 56px 24px 96px; }
+  a { color: var(--accent); }
+  .doc-header { padding-bottom: 28px; border-bottom: 2px solid var(--border-strong); margin-bottom: 20px; }
+  .eyebrow { font-family: var(--serif); font-size: 0.78rem; letter-spacing: 0.28em; color: var(--ink-muted); margin: 0 0 14px; }
+  .company-name { font-family: var(--serif); font-weight: 600; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.35; margin: 0 0 12px; text-wrap: balance; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.86rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .meta-row dt { display: inline; font-weight: 600; color: var(--ink-faint); }
+  .meta-row .meta-item { display: inline-flex; gap: 5px; }
+  .meta-row dd { margin: 0; }
+  .toc-nav { display: flex; flex-wrap: wrap; gap: 7px 4px; margin: 0 0 40px; padding-bottom: 18px; border-bottom: 1px solid var(--border); font-size: 0.78rem; }
+  .toc-nav a { color: var(--ink-muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; border: 1px solid transparent; }
+  .toc-nav a:hover { color: var(--accent); border-color: var(--border); background: var(--accent-soft); }
+  section { margin-bottom: 44px; }
+  h2 { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--border); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; scroll-margin-top: 20px; }
+  h2 .h2-sub { font-family: var(--sans); font-size: 0.76rem; font-weight: 400; color: var(--ink-faint); letter-spacing: 0.04em; }
+  h3.subsection-title { font-family: var(--serif); font-size: 1rem; font-weight: 600; margin: 34px 0 6px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; scroll-margin-top: 20px; }
+  .subsection-lede { font-size: 0.84rem; color: var(--ink-muted); max-width: 66ch; margin: 0 0 16px; }
+  .section-lede { font-size: 0.86rem; color: var(--ink-muted); max-width: 68ch; margin: 0 0 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .tile-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 8px; }
+  .tile { background: var(--surface); padding: 16px 18px; }
+  .tile .t-label { font-size: 0.72rem; color: var(--ink-faint); margin: 0 0 6px; }
+  .tile .t-value { font-variant-numeric: tabular-nums; font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+  .tile .t-delta { display: block; font-size: 0.76rem; font-weight: 600; margin-top: 5px; font-variant-numeric: tabular-nums; }
+  .tile .t-delta.up { color: var(--risk-low); }
+  .tile .t-delta.down { color: var(--risk-high); }
+  .tile .t-status { display: inline-block; margin-top: 6px; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .tile .t-status.expand { background: var(--risk-low-soft); color: var(--risk-low); }
+  .tile .t-status.contract { background: var(--risk-mid-soft); color: var(--risk-mid); }
+  .tile .t-status.neutral { background: var(--surface-alt); color: var(--ink-muted); border: 1px solid var(--border); }
+  @media (max-width: 720px) { .tile-row { grid-template-columns: repeat(2, 1fr); } }
+  .region-head { display: flex; align-items: baseline; gap: 12px; margin: 40px 0 4px; padding-top: 22px; border-top: 1px dashed var(--border); }
+  .region-head.first { margin-top: 32px; padding-top: 0; border-top: none; }
+  .region-label { font-family: var(--serif); font-size: 0.72rem; letter-spacing: 0.22em; color: var(--accent); }
+  .region-flag { font-size: 0.72rem; color: var(--ink-faint); }
+  .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px 22px 16px; box-shadow: var(--shadow); position: relative; margin-bottom: 14px; }
+  .chart-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; }
+  .chart-title { font-family: var(--serif); font-weight: 600; font-size: 0.98rem; }
+  .chart-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.76rem; color: var(--ink-muted); }
+  .chart-legend .lg-item { display: inline-flex; align-items: center; gap: 6px; }
+  .chart-legend .lg-key { width: 14px; height: 2px; border-radius: 1px; display: inline-block; }
+  .chart-wrap { position: relative; width: 100%; overflow-x: auto; }
+  .chart-wrap svg { display: block; width: 100%; height: auto; }
+  .axis-label { font-size: 10px; fill: var(--ink-faint); font-family: var(--sans); }
+  .gridline { stroke: var(--chart-grid); stroke-width: 1; }
+  .series-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .end-dot { r: 4; stroke: var(--surface); stroke-width: 2; }
+  .crosshair-line { stroke: var(--ink-faint); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0; pointer-events: none; }
+  .hover-dot { r: 5; stroke: var(--surface); stroke-width: 2; opacity: 0; pointer-events: none; }
+  .direct-label { font-size: 11px; font-weight: 700; font-family: var(--sans); }
+  .hit-rect { fill: transparent; cursor: crosshair; }
+  .tooltip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); border-radius: 6px; padding: 8px 11px; font-size: 0.76rem; line-height: 1.6; opacity: 0; transform: translate(-50%, -110%); transition: opacity 0.08s; white-space: nowrap; z-index: 5; box-shadow: var(--shadow); }
+  .tooltip .tt-date { font-weight: 700; margin-bottom: 3px; font-variant-numeric: tabular-nums; opacity: 0.85; }
+  .tooltip .tt-row { display: flex; justify-content: space-between; gap: 12px; }
+  .tooltip .tt-row .tt-k { display: flex; align-items: center; gap: 5px; opacity: 0.85; }
+  .tooltip .tt-row .tt-key-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+  .tooltip .tt-v { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .chart-foot-note { font-size: 0.74rem; color: var(--ink-faint); margin-top: 10px; }
+  .chart-narrative { font-size: 0.82rem; color: var(--ink); line-height: 1.75; margin: 8px 0 0; }
+  .gauge-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0 26px; }
+  .gauge-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .gauge-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .gauge-name { font-family: var(--serif); font-weight: 600; font-size: 0.9rem; }
+  .gauge-value { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.1rem; }
+  .gauge-track { position: relative; height: 10px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 5px; margin-bottom: 6px; }
+  .gauge-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 5px 0 0 5px; }
+  .gauge-fill.expand { background: var(--risk-low); }
+  .gauge-fill.contract { background: var(--risk-mid); }
+  .gauge-mid-tick { position: absolute; top: -3px; bottom: -3px; left: 50%; width: 1px; background: var(--border-strong); }
+  .gauge-note { font-size: 0.72rem; color: var(--ink-faint); }
+  .gauge-status { font-size: 0.7rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
+  .gauge-status.expand { background: var(--risk-low-soft); color: var(--risk-low); }
+  .gauge-status.contract { background: var(--risk-mid-soft); color: var(--risk-mid); }
+  .gauge-status.neutral { background: var(--surface-alt); color: var(--ink-muted); border: 1px solid var(--border); }
+  @media (max-width: 640px) { .gauge-row { grid-template-columns: 1fr; } }
+  .market-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 26px; }
+  .market-stats .ms-cell { background: var(--surface); padding: 12px 14px; }
+  .market-stats .ms-label { font-size: 0.7rem; color: var(--ink-faint); margin: 0 0 4px; }
+  .market-stats .ms-value { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.95rem; }
+  @media (max-width: 640px) { .market-stats { grid-template-columns: repeat(2, 1fr); } }
+  .base-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .base-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; box-shadow: var(--shadow); }
+  .base-card .b-label2 { font-size: 0.76rem; color: var(--ink-faint); margin: 0 0 8px; }
+  .base-card .b-value2 { font-variant-numeric: tabular-nums; font-size: 1.3rem; font-weight: 700; }
+  .base-card .b-delta { display: block; font-size: 0.78rem; margin-top: 6px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .base-card .b-asof { display: block; font-size: 0.7rem; color: var(--ink-faint); margin-top: 8px; }
+  @media (max-width: 720px) { .base-grid { grid-template-columns: repeat(2, 1fr); } }
+  .pipeline-note { background: var(--accent-soft); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 4px; padding: 14px 18px; font-size: 0.84rem; color: var(--ink); line-height: 1.75; margin-top: 18px; }
+  .reading-panel { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 6px; padding: 18px 20px; font-size: 0.86rem; color: var(--ink); line-height: 1.85; margin-top: 4px; }
+  .reading-panel p { margin: 0 0 10px; }
+  .reading-panel p:last-child { margin-bottom: 0; }
+  .verdict-panel { background: var(--surface-alt); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 4px; padding: 20px 22px; font-size: 0.92rem; color: var(--ink); line-height: 1.85; margin-top: 16px; }
+  .verdict-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+  .verdict-head .v-title { font-family: var(--serif); font-weight: 600; font-size: 1rem; }
+  .tab-bar { display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .tab-btn { font-family: var(--sans); font-size: 0.82rem; color: var(--ink-muted); background: transparent; border: none; border-bottom: 2px solid transparent; padding: 8px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+  .tab-btn:hover { color: var(--accent); }
+  .tab-count { font-size: 0.68rem; color: var(--ink-faint); background: var(--surface-alt); border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; font-variant-numeric: tabular-nums; }
+  .tab-btn.active .tab-count { color: var(--accent); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .ind-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 720px) { .ind-grid { grid-template-columns: 1fr; } }
+  .ind-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .ind-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+  .ind-name { font-family: var(--serif); font-weight: 600; font-size: 0.9rem; }
+  .ind-badge { font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .ind-badge.easy { background: var(--risk-low-soft); color: var(--risk-low); }
+  .ind-badge.manual { background: var(--risk-mid-soft); color: var(--risk-mid); }
+  .ind-badge.hard { background: var(--risk-high-soft); color: var(--risk-high); }
+  .ind-desc { font-size: 0.82rem; color: var(--ink-muted); line-height: 1.7; margin: 0 0 8px; }
+  .ind-meta { font-size: 0.74rem; color: var(--ink-faint); margin: 0; }
+  .example-box { background: var(--accent-soft); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 4px; padding: 16px 18px; margin-top: 22px; }
+  .example-title { font-family: var(--serif); font-weight: 600; font-size: 0.9rem; margin: 0 0 6px; }
+  .example-lede { font-size: 0.8rem; color: var(--ink-muted); margin: 0 0 8px; }
+  .example-list { margin: 0; padding-left: 1.2em; font-size: 0.84rem; color: var(--ink); line-height: 1.7; }
+  .sector-trend-card { margin-bottom: 16px; }
+  .mini-chart-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0 0 14px; }
+  @media (max-width: 720px) { .mini-chart-grid { grid-template-columns: 1fr; } }
+  .mini-chart-card { padding: 14px 16px 12px; margin-bottom: 0; }
+  .mini-chart-card .chart-title { font-size: 0.86rem; }
+  .mini-chart-card .chart-foot-note { font-size: 0.7rem; }
+  .appendix-note { font-size: 0.82rem; color: var(--ink-faint); }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+  .sources { font-size: 0.76rem; color: var(--ink-faint); line-height: 1.8; }
+  .disclaimer { font-size: 0.78rem; color: var(--ink-faint); line-height: 1.7; max-width: 74ch; }
+  .gen-meta { font-size: 0.76rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="page" lang="ja">
+
+  <header class="doc-header">
+    <p class="eyebrow">マクロ経済モニター</p>
+    <h1 class="company-name">日本・米国 景気サイクル定点観測</h1>
+    <dl class="meta-row">
+      <span class="meta-item"><dt>データ最終更新</dt><dd>2026-09-04</dd></span>
+      <span class="meta-item"><dt>ページ生成</dt><dd>2026-09-01 16:16 UTC</dd></span>
+      <span class="meta-item"><dt>対象地域</dt><dd>日本 / 米国</dd></span>
+    </dl>
+  </header>
+
+  <nav class="toc-nav" aria-label="目次">
+    <a href="#snapshot">スナップショット</a>
+    <a href="#japan">日本</a>
+    <a href="#us">米国</a>
+    <a href="#sectors">セクター指標カタログ</a>
+    <a href="#appendix">付録</a>
+  </nav>
+
+  <section id="snapshot">
+    <h2>スナップショット <span class="h2-sub">主要8指標</span></h2>
+    <p class="section-lede">個別企業を評価する前に、まず日米の景気循環・市場・金融政策の全体像を単独で確認するためのページです。ここで示す指標そのものへの投資判断（買い時/売り時）は行わず、循環局面の事実確認にとどめています。</p>
+
+    <div class="tile-row">
+      <div class="tile"><p class="t-label">日経平均株価</p><p class="t-value">66036.8円</p><span class="t-delta up">前年比 +53.3%</span></div>
+      <div class="tile"><p class="t-label">景気動向指数 CI一致指数</p><p class="t-value">118.5</p><span class="t-delta">前年比 +2.4%</span></div>
+      <div class="tile"><p class="t-label">景気動向指数 DI一致指数</p><p class="t-value">72.2</p><span class="t-status expand">拡大局面の目安（&gt;50）</span></div>
+      <div class="tile"><p class="t-label">USD/JPY</p><p class="t-value">158.8円</p><span class="t-delta up">前年比 +7.7%</span></div>
+      <div class="tile"><p class="t-label">S&amp;P500</p><p class="t-value">7689.72pt</p><span class="t-delta up">前年比 +19.8%</span></div>
+      <div class="tile"><p class="t-label">米国 景気活動指数 CFNAI</p><p class="t-value">-0.08</p><span class="t-status neutral">3か月平均 -0.04</span></div>
+      <div class="tile"><p class="t-label">FF金利誘導目標</p><p class="t-value">3.63%</p><span class="t-delta down">前年差 -0.70%pt</span></div>
+      <div class="tile"><p class="t-label">米国コアCPI（水準）</p><p class="t-value">336.8</p><span class="t-delta">前年比 +2.5%</span></div>
+    </div>
+  </section>
+
+  <section id="japan">
+    <div class="region-head first"><span class="region-label">日本</span><span class="region-flag">景気動向指数・株式市場・金融政策</span></div>
+
+    <h3 class="subsection-title">景気動向指数（CI・DI） <span class="h2-sub">内閣府</span></h3>
+    <p class="subsection-lede">CI（コンポジット・インデックス）は景気変動の「大きさ・テンポ」を表す量的指標、DI（ディフュージョン・インデックス）は構成系列のうち何%が改善しているかを示す「波及度合い」の指標です。DIは50が拡大・後退の分岐点とされます。</p>
+    <div class="chart-card">
+      <div class="chart-head"><span class="chart-title">CI指数の推移（2020年=100）</span><div class="chart-legend" id="ci-legend"></div></div>
+      <div class="chart-wrap"><svg id="ci-chart" viewBox="0 0 760 260" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <p class="chart-foot-note">出典: 内閣府「景気動向指数」長期系列（e-Stat API, statsDataId 0003446461）。</p>
+    </div>
+    <div class="gauge-row" id="di-gauges"></div>
+
+    <h3 class="subsection-title">株式市場 <span class="h2-sub">日経平均株価</span></h3>
+    <div class="chart-card">
+      <div class="chart-head"><span class="chart-title">日経平均株価 週次推移</span></div>
+      <div class="chart-wrap"><svg id="nikkei-chart" viewBox="0 0 760 240" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <p class="chart-foot-note">出典: FRED（series: NIKKEI225）。</p>
+    </div>
+    <div class="market-stats">
+      <div class="ms-cell"><p class="ms-label">取得期間内変化（起点 2026-06-26〜）</p><p class="ms-value">+61.7%</p></div>
+      <div class="ms-cell"><p class="ms-label">期間内高値（2026-06-26）</p><p class="ms-value">70,609円</p></div>
+      <div class="ms-cell"><p class="ms-label">期間内安値（2025-08-01）</p><p class="ms-value">40,839円</p></div>
+      <div class="ms-cell"><p class="ms-label">10年国債利回り（2026-06-01）</p><p class="ms-value">2.67%</p></div>
+    </div>
+
+    <h3 class="subsection-title">読み方 <span class="h2-sub">LLM生成・データからの機械的な読み取り・公式見解ではありません</span></h3>
+    <div class="reading-panel">
+      <p><b>景気動向指数と実体経済の動向:</b> CI一致指数が期間内高値の118.5（起点比+4.9%）、CI先行指数が116.5（+6.0%）と堅調に推移しています。また、景気判断の節目となる50%をDI一致指数（72.2）およびDI先行指数（60.0）の双方が上回っています。名目GDPも687.7兆円（+8.5%）と高値を更新しており、生産や需要の拡大を背景に実体経済は力強い拡大基調を維持しています。</p>
+      <p><b>金利・為替・物価環境の推移:</b> 政策金利が0.84%まで引き上げられ、10年国債利回りも2.67%へと上昇するなど金融政策の正常化が進展しています。為替市場ではUSD/JPYが158.8円と円安基調が継続し、コアCPIは113.6（起点比+4.9%）とインフレ傾向が定着しています。金利上昇が続く一方で、円安と名目成長の好循環が経済活動の下支えとして機能しています。</p>
+      <p><b>株式市場のパフォーマンス:</b> 日経平均株価は66,037円と起点比+61.7%の大幅な上昇を記録し、期間中には高値70,609円を付けました。名目GDPの拡大や良好な企業活動を反映し、株式市場は高い水準を保っています。金利上昇局面でありながらも、景気一致指数の力強い動きに支えられ、マクロ環境に即した堅調な地合いが形成されています。</p>
+    </div>
+    <div class="verdict-panel" style="border-left-color:var(--risk-low)">
+      <div class="verdict-head">
+        <span class="gauge-status expand">力強い景気拡大局面</span>
+        <span class="v-title">日本 総合見立て</span>
+      </div>
+      <p>CI一致指数の高値更新（118.5）や名目GDPの拡大（687.7兆円）が示す通り、日本経済は明確な拡大局面にあります。金利や物価の上昇が進行しつつもDI先行指数は60.0と好不況の境目を上回っており、景気拡大の持続性が確認されます。</p>
+    </div>
+
+    <h3 class="subsection-title">基礎指標 <span class="h2-sub">各社評価レポートのマクロ前提として使用</span></h3>
+    <div class="base-grid">
+      <div class="base-card"><p class="b-label2">USD/JPY 為替レート</p><p class="b-value2">158.8円</p><span class="b-delta up">前年比 +7.7%</span><span class="b-asof">2026-08-01 ／ 出典: FRED</span></div>
+      <div class="base-card"><p class="b-label2">政策金利（無担保コール翌日物近似）</p><p class="b-value2">0.84%</p><span class="b-delta">前年差 +0.36%pt</span><span class="b-asof">2026-06-01 ／ 出典: FRED</span></div>
+      <div class="base-card"><p class="b-label2">名目GDP（水準）</p><p class="b-value2">687.7兆円</p><span class="b-delta">前年比 +3.1%</span><span class="b-asof">2026-04-01 ／ 出典: FRED</span></div>
+      <div class="base-card"><p class="b-label2">コアCPI（生鮮食品を除く総合）</p><p class="b-value2">113.6</p><span class="b-delta">前年比 +1.8%</span><span class="b-asof">2026-07-01 ／ 出典: e-Stat（総務省）</span></div>
+    </div>
+    <p class="pipeline-note">この4系列は <code>data/macro/overall.json</code> に時系列で保存され、個別企業の評価レポートは決算期時点の値と本ページの最新値を併記して引用します。</p>
+  </section>
+
+  <section id="us">
+    <div class="region-head"><span class="region-label">米国</span><span class="region-flag">景気活動指数・株式市場・金融政策</span></div>
+
+    <h3 class="subsection-title">景気活動指数（CFNAI） <span class="h2-sub">シカゴ連銀</span></h3>
+    <p class="subsection-lede">日本のCI/DIに相当する公式の月次指標は米国には存在しないため、シカゴ連銀が毎月公表する National Activity Index（CFNAI）を採用しています。0＝トレンド並みの成長、CFNAI-MA3が-0.70を下回ると景気後退リスク、+0.70を上回るとインフレ加速リスクの高まりが目安とされます。</p>
+    <div class="chart-card">
+      <div class="chart-head"><span class="chart-title">CFNAIの推移</span><div class="chart-legend" id="cfnai-legend"></div></div>
+      <div class="chart-wrap"><svg id="cfnai-chart" viewBox="0 0 760 240" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <p class="chart-foot-note">出典: FRED（series: CFNAI, CFNAIMA3、原資料はシカゴ連銀）。</p>
+    </div>
+
+    <h3 class="subsection-title">株式市場 <span class="h2-sub">S&amp;P500</span></h3>
+    <div class="chart-card">
+      <div class="chart-head"><span class="chart-title">S&amp;P500 週次推移</span></div>
+      <div class="chart-wrap"><svg id="sp500-chart" viewBox="0 0 760 220" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <p class="chart-foot-note">出典: FRED（series: SP500）。</p>
+    </div>
+    <div class="market-stats">
+      <div class="ms-cell"><p class="ms-label">取得期間内変化</p><p class="ms-value">+30.3%</p></div>
+      <div class="ms-cell"><p class="ms-label">期間内高値（2026-08-14）</p><p class="ms-value">7,763</p></div>
+      <div class="ms-cell"><p class="ms-label">期間内安値（2025-04-11）</p><p class="ms-value">5,227</p></div>
+      <div class="ms-cell"><p class="ms-label">10年国債利回り（2026-08-01）</p><p class="ms-value">4.68%</p></div>
+    </div>
+
+    <h3 class="subsection-title">金利・物価・成長 <span class="h2-sub">FRED</span></h3>
+    <div class="base-grid">
+      <div class="base-card"><p class="b-label2">FF金利誘導目標</p><p class="b-value2">3.63%</p><span class="b-delta down">前年差 -0.70%pt</span><span class="b-asof">2026-07-01 ／ 出典: FRED（FEDFUNDS）</span></div>
+      <div class="base-card"><p class="b-label2">CPI（総合、水準）</p><p class="b-value2">332.8</p><span class="b-delta">前年比 +3.3%</span><span class="b-asof">出典: FRED（CPIAUCSL）</span></div>
+      <div class="base-card"><p class="b-label2">コアCPI（食品・エネルギー除く、水準）</p><p class="b-value2">336.8</p><span class="b-delta">前年比 +2.5%</span><span class="b-asof">2026-07-01 ／ 出典: FRED（CPILFESL）</span></div>
+      <div class="base-card"><p class="b-label2">実質GDP成長率（前期比年率）</p><p class="b-value2">1.50%</p><span class="b-asof">2026-04-01 ／ 出典: FRED（BEA）</span></div>
+    </div>
+
+    <h3 class="subsection-title">読み方 <span class="h2-sub">LLM生成・データからの機械的な読み取り・公式見解ではありません</span></h3>
+    <div class="reading-panel">
+      <p><b>実体経済：巡航速度での成長が継続:</b> 米国の景気活動指数CFNAIは2026年7月時点で-0.1、3か月移動平均（CFNAI-MA3）は-0.0となり、歴史的トレンド並みの水準で推移しています。起点の-0.5から改善基調にあります。実質GDP成長率（前期比年率）も2025年1月時点の-0.60%から持ち直し、2026年4月時点で1.50%を記録しました。2025年7月の高値4.40%からは減速しているものの、極端な景気後退を回避しつつ巡航速度の拡大基調を保っています。</p>
+      <p><b>金融・物価：利下げ進展とインフレの落ち着き:</b> 物価面では、総合CPI水準が2026年7月に332.8（高値334.0からやや軟化）、コアCPIは336.8と緩やかな上昇にとどまっています。これを受けてFRBは利下げを進めており、FF金利誘導目標は起点の4.33%から2026年7月時点で3.63%まで0.70%pt低下しました。一方で、米国10年国債利回りは2026年8月に4.68%と期間内高値をつけており、長期金利は底堅く推移しています。</p>
+      <p><b>株式市場：堅調な推移と高値圏の維持:</b> 株式市場ではS&P500が2026年8月28日時点で7,690を記録し、起点の5,900から+30.3%の大幅な上昇を見せています。2025年4月には安値5,227まで下落する場面もありましたが、その後は力強く回復し、2026年8月14日には高値7,763を記録しました。金利引き下げと安定した経済指標を背景に、株式市場は底堅いリスクオン環境を維持しています。</p>
+    </div>
+    <div class="verdict-panel" style="border-left-color:var(--ink-faint)">
+      <div class="verdict-head">
+        <span class="gauge-status neutral">トレンド並みの安定推移</span>
+        <span class="v-title">米国 総合見立て</span>
+      </div>
+      <p>米国の主要指標は急激な過熱や深刻な後退を示さず、CFNAI-MA3が-0.0、実質GDP成長率が1.50%と潜在成長率近傍の安定した推移を示しています。利下げが進む一方で長期金利が高止まりするなど金融環境の引き締まり感は残るものの、全体としてトレンド並みの巡航速度を維持した景気循環が続いています。</p>
+    </div>
+  </section>
+
+  <section id="sectors">
+    <h2>セクター指標カタログ <span class="h2-sub">38指標・grill-meで調査・カタログ化</span></h2>
+    <p class="section-lede">CI/DI・CFNAI等の全体マクロ指標に加えて、個別株の評価が業種に応じて参照するセクター指標のカタログです。各タブの冒頭には、その分野を代表する指標の実際の時系列推移と、その動きが何を意味するかの短い解説（LLM生成）を掲載し、続けて実データが確認できた指標をミニチャートで並べています（全38指標のうち11指標が時系列グラフ化済み、残りはカード情報のみ）。個別株ページ側では、企業の業種タームからこの中の数指標がLLMにより自動選択されます（下記に実例）。</p>
+
+    <div class="tabs-block">
+      <div class="tab-bar">
+      <button class="tab-btn active" data-tab="cat-tab-0">消費・小売<span class="tab-count">11</span></button>
+      <button class="tab-btn" data-tab="cat-tab-1">企業活動・景況<span class="tab-count">6</span></button>
+      <button class="tab-btn" data-tab="cat-tab-2">貿易・生産<span class="tab-count">7</span></button>
+      <button class="tab-btn" data-tab="cat-tab-3">労働・物価<span class="tab-count">8</span></button>
+      <button class="tab-btn" data-tab="cat-tab-4">不動産・金融<span class="tab-count">6</span></button>
+      </div>
+      <div class="tab-panels">
+      <div class="tab-panel active" id="cat-tab-0">
+        <div class="chart-card sector-trend-card">
+          <div class="chart-head">
+            <span class="chart-title">消費・小売の景況推移: 景気ウォッチャー調査 現状判断DI（全国・全分野）</span>
+          </div>
+          <div class="chart-wrap"><svg id="sector-chart-0" viewBox="0 0 720 160" preserveAspectRatio="xMidYMid meet"></svg></div>
+          <p class="chart-foot-note">直近（2026-07-01）: 45.8DI(0-100) ／ 2024-01-01以降 -3.4% 低下 ／ 出典: e-Stat:0003348427/tab=140,cat01=100,cat02=100,cat03=100</p>
+          <p class="chart-narrative">景気ウォッチャー調査の現状判断DIは2026年7月時点で45.8となり、起点（48.3）から5.2%低下しました。好不況の節目である50を下回る水準が続いており、2026年4月の安値41.6からは持ち直したものの、街角の景況感には依然として慎重さが残っています。</p>
+        </div>
+        <div class="mini-chart-grid">
+          <div class="chart-card mini-chart-card">
+            <div class="chart-head"><span class="chart-title">家計調査</span></div>
+            <div class="chart-wrap"><svg id="sector-mini-0-0" viewBox="0 0 380 130" preserveAspectRatio="xMidYMid meet"></svg></div>
+            <p class="chart-foot-note">直近（2026-06-01）: 290886円 ／ 2015-01-01以降 +0.4% 上昇 ／ 出典: e-Stat:0002070001/tab=01,cat01=059,cat02=03</p>
+          </div>
+          <div class="chart-card mini-chart-card">
+            <div class="chart-head"><span class="chart-title">消費動向調査（消費者態度指数）</span></div>
+            <div class="chart-wrap"><svg id="sector-mini-0-1" viewBox="0 0 380 130" preserveAspectRatio="xMidYMid meet"></svg></div>
+            <p class="chart-foot-note">直近（2026-06-01）: 33.8DI(0-100) ／ 2015-01-01以降 -13.3% 低下 ／ 出典: e-Stat:0003446462/tab=200,cat01=1060</p>
+          </div>
+        </div>
+        <div class="ind-grid">
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">商業動態統計</span>
+            <span class="ind-badge easy">機械取得可</span>
+          </div>
+          <p class="ind-desc">百貨店・スーパー・コンビニ・卸売業の販売額を毎月集計。小売・卸売の売上トレンドを業種別に把握できる。</p>
+          <p class="ind-meta">経済産業省 ／ 月次</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">消費総合指数</span>
+            <span class="ind-badge manual">手動DL</span>
+          </div>
+          <p class="ind-desc">個人消費に関連する複数の統計を合成した内閣府の指数。単月の振れをならして消費の基調を見るのに向く。</p>
+          <p class="ind-meta">内閣府（経済財政政策担当） ／ 月次</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">消費活動指数（CAI）</span>
+            <span class="ind-badge easy">機械取得可</span>
+          </div>
+          <p class="ind-desc">日銀が消費関連統計を合成した指数。実質消費支出とほぼ同じ動きをするよう設計されており、GDP統計の消費速報値の目安として使われる。</p>
+          <p class="ind-meta">日本銀行 ／ 月次</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">景気ウォッチャー調査</span>
+            <span class="ind-badge easy">機械取得可</span>
+          </div>
+          <p class="ind-desc">小売店主・タクシー運転手など景気の現場を知る人々への聞き取り調査。DIが50超で景況改善。GDPより数週間早く公表される速報性の高い指標。</p>
+          <p class="ind-meta">内閣府 ／ 月次</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">新車販売台数</span>
+            <span class="ind-badge manual">手動DL</span>
+          </div>
+          <p class="ind-desc">新車の登録・届出台数。大型耐久消費財である自動車の需要動向を速報する代表的な業界統計。</p>
+          <p class="ind-meta">日本自動車販売協会連合会（JADA、登録車）／全国軽自動車協会連合会（全軽自協、軽自動車） ／ 月次</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">百貨店売上高</span>
+            <span class="ind-badge manual">手動DL</span>
+          </div>
+          <p class="ind-desc">百貨店の売上高。高級品・ギフト需要など消費の質的な変化を映す。</p>
+          <p class="ind-meta">日本百貨店協会 ／ 月次</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">チェーンストア販売統計</span>
+            <span class="ind-badge manual">手動DL</span>
+          </div>
+          <p class="ind-desc">スーパー等チェーンストアの既存店売上高。日常消費財の販売動向を示す。</p>
+          <p class="ind-meta">日本チェーンストア協会 ／ 月次</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">コンビニエンスストア統計調査</span>
+            <span class="ind-badge manual">手動DL</span>
+          </div>
+          <p class="ind-desc">コンビニの売上高・来店客数。少額日常消費のリアルタイムに近い指標。</p>
+          <p class="ind-meta">日本フランチャイズチェーン協会（JFA） ／ 月次</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">外食産業市場動向調査</span>
+            <span class="ind-badge manual">手動DL</span>
+          </div>
+          <p class="ind-desc">外食産業の売上高・客数。サービス消費（人流を伴う消費）の動向を示す。</p>
+          <p class="ind-meta">一般社団法人日本フードサービス協会（JF） ／ 月次（年間集計は年1回）</p>
+        </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="cat-tab-1">
+        <div class="chart-card sector-trend-card">
+          <div class="chart-head">
+            <span class="chart-title">企業活動・景況の景況推移: 売上高経常利益率（全産業except金融保険業・全規模）</span>
+          </div>
+          <div class="chart-wrap"><svg id="sector-chart-1" viewBox="0 0 720 160" preserveAspectRatio="xMidYMid meet"></svg></div>
+          <p class="chart-foot-note">直近（2026-04-01）: 11.30% ／ 2024-01-01以降 +4.20%pt 上昇 ／ 出典: e-Stat:0003060191/cat01=154,cat02=104,cat03=26</p>
+          <p class="chart-narrative">売上高経常利益率は2026年4月時点で11.30%と、起点（9.70%）から1.60%pt上昇し、期間内高値を記録しました。2024年7月の安値6.10%から順調に回復しており、企業の収益力やコスト管理は全般として強固な水準を維持しています。</p>
+        </div>
+        <div class="mini-chart-grid">
+          <div class="chart-card mini-chart-card">
+            <div class="chart-head"><span class="chart-title">全国企業短期経済観測調査（日銀短観）</span></div>
+            <div class="chart-wrap"><svg id="sector-mini-1-0" viewBox="0 0 380 130" preserveAspectRatio="xMidYMid meet"></svg></div>
+            <p class="chart-foot-note">直近（2026-04-01）: 22%ポイント ／ 2015-01-01以降 +83.3% 上昇 ／ 出典: BOJ:CO/TK99F1000601GCQ01000</p>
+          </div>
+          <div class="chart-card mini-chart-card">
+            <div class="chart-head"><span class="chart-title">法人企業景気予測調査</span></div>
+            <div class="chart-wrap"><svg id="sector-mini-1-1" viewBox="0 0 380 130" preserveAspectRatio="xMidYMid meet"></svg></div>
+            <p class="chart-foot-note">直近（2026-04-01）: -4.5BSI(%pt) ／ 2015-01-01以降 -151.7% 低下 ／ 出典: e-Stat:0003326000/cat01=10,cat02=20,cat03=50,cat04=10,cat05=20</p>
+          </div>
+        </div>
+        <div class="ind-grid">
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">特定サービス産業動態統計（2025年1月よりサービス産業動態統計調査に統合）</span>
+            <span class="ind-badge easy">機械取得可</span>
+          </div>
+          <p class="ind-desc">情報通信・広告・専門サービス等、サービス業の売上高を業種別に毎月集計。サービス経済の活動水準を示す。</p>
+          <p class="ind-meta">経済産業省（〜2024年12月）／総務省統計局（2025年1月〜、統合後） ／ 月次</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">法人企業統計調査</span>
+            <span class="ind-badge easy">機械取得可</span>
+          </div>
+          <p class="ind-desc">全業種の企業の売上高・利益・設備投資等を四半期ごとに集計。企業部門の実績を業種別・規模別に見られる基礎統計。</p>
+          <p class="ind-meta">財務省（財務総合政策研究所） ／ 四半期（年次確報は9月公表）</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">中小企業景況調査</span>
+            <span class="ind-badge manual">手動DL</span>
+          </div>
+          <p class="ind-desc">中小企業約1.9万社への四半期調査。大企業中心の短観を補完し、中小企業セクターの実感を示す。</p>
+          <p class="ind-meta">独立行政法人中小企業基盤整備機構（中小機構） ／ 四半期</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">倒産に関する統計（全国企業倒産集計）</span>
+            <span class="ind-badge manual">手動DL</span>
+          </div>
+          <p class="ind-desc">全国の企業倒産件数・負債総額。景気の悪化局面で先行して増加する傾向があり、信用リスクの警戒指標として使われる。</p>
+          <p class="ind-meta">東京商工リサーチ（TSR）「全国企業倒産状況」／帝国データバンク（TDB）「全国企業倒産集計」／法務省（司法統計・破産事件数） ／ 月次（TSR・TDB）／法務省司法統計は年次</p>
+        </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="cat-tab-2">
+        <div class="chart-card sector-trend-card">
+          <div class="chart-head">
+            <span class="chart-title">貿易・生産の景況推移: コア機械受注（民需、船舶・電力除く、季調系列）</span>
+          </div>
+          <div class="chart-wrap"><svg id="sector-chart-2" viewBox="0 0 720 160" preserveAspectRatio="xMidYMid meet"></svg></div>
+          <p class="chart-foot-note">直近（2026-06-01）: 1.05576e+06百万円 ／ 2024-01-01以降 +26.3% 上昇 ／ 出典: e-Stat:0003355222/tab=100,cat01=160,cat02=100</p>
+          <p class="chart-narrative">コア機械受注は2026年6月時点で約105.58万百万円となり、起点から20.7%増加しました。2024年9月の安値約86.31万百万円から着実に伸長し、設備投資需要が底堅く推移していることを示しています。</p>
+        </div>
+        <div class="mini-chart-grid">
+          <div class="chart-card mini-chart-card">
+            <div class="chart-head"><span class="chart-title">国際収支統計</span></div>
+            <div class="chart-wrap"><svg id="sector-mini-2-0" viewBox="0 0 380 130" preserveAspectRatio="xMidYMid meet"></svg></div>
+            <p class="chart-foot-note">直近（2026-06-01）: -922.674億円 ／ 2015-01-01以降 -199.2% 低下 ／ 出典: BOJ:BP01/BPBP6JYNCB</p>
+          </div>
+          <div class="chart-card mini-chart-card">
+            <div class="chart-head"><span class="chart-title">鉱工業指数（鉄鋼業）</span></div>
+            <div class="chart-wrap"><svg id="sector-mini-2-1" viewBox="0 0 380 130" preserveAspectRatio="xMidYMid meet"></svg></div>
+            <p class="chart-foot-note">直近（2026-03-01）: 101.0 ／ 2018-01-01以降 -21.6% 低下 ／ 出典: e-Stat:0004052177/cat01=0004000</p>
+          </div>
+        </div>
+        <div class="ind-grid">
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">貿易統計（普通貿易統計）</span>
+            <span class="ind-badge easy">機械取得可</span>
+          </div>
+          <p class="ind-desc">輸出入額を品目別・国別に集計。外需の強弱や為替の影響を確認できる。</p>
+          <p class="ind-meta">財務省（関税局） ／ 月次（速報→確報、年次確定）</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">第3次産業活動指数</span>
+            <span class="ind-badge easy">機械取得可</span>
+          </div>
+          <p class="ind-desc">運輸・情報通信・金融等サービス業の活動量を示す指数。GDPの7割を占める第3次産業の稼働状況を月次で把握できる。</p>
+          <p class="ind-meta">経済産業省 ／ 月次</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">機械受注統計調査</span>
+            <span class="ind-badge easy">機械取得可</span>
+          </div>
+          <p class="ind-desc">機械メーカーが受け取った新規受注額。設備投資の6〜9か月先行指標として金融市場で重視される。</p>
+          <p class="ind-meta">内閣府（経済社会総合研究所 ESRI） ／ 月次</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">工作機械受注統計</span>
+            <span class="ind-badge manual">手動DL</span>
+          </div>
+          <p class="ind-desc">工作機械（生産設備を作る機械）の受注額。製造業の設備投資意欲を最も早く映す指標のひとつ。</p>
+          <p class="ind-meta">一般社団法人日本工作機械工業会（日工会） ／ 月次（速報・確報）</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">建築着工統計調査（住宅着工統計・建築物着工統計）</span>
+            <span class="ind-badge easy">機械取得可</span>
+          </div>
+          <p class="ind-desc">新規の住宅・建築物の着工件数・床面積。建設需要・住宅市場の先行指標。</p>
+          <p class="ind-meta">国土交通省 ／ 月次</p>
+        </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="cat-tab-3">
+        <div class="chart-card sector-trend-card">
+          <div class="chart-head">
+            <span class="chart-title">労働・物価の景況推移: 完全失業率（全国・総数）</span>
+          </div>
+          <div class="chart-wrap"><svg id="sector-chart-3" viewBox="0 0 720 160" preserveAspectRatio="xMidYMid meet"></svg></div>
+          <p class="chart-foot-note">直近（2026-07-01）: 2.40% ／ 2024-01-01以降 +0.00%pt 上昇 ／ 出典: e-Stat:0003005865/tab=02,cat01=000,cat02=08,cat03=0</p>
+          <p class="chart-narrative">完全失業率は2026年7月時点で2.40%となり、起点の2.70%から0.30%pt改善しました。2026年3月の高値2.80%から低下しており、雇用情勢は低水準の失業率を維持し、安定した労働環境が継続しています。</p>
+        </div>
+        <div class="mini-chart-grid">
+          <div class="chart-card mini-chart-card">
+            <div class="chart-head"><span class="chart-title">消費者物価指数（東京都区部）</span></div>
+            <div class="chart-wrap"><svg id="sector-mini-3-0" viewBox="0 0 380 130" preserveAspectRatio="xMidYMid meet"></svg></div>
+            <p class="chart-foot-note">直近（2026-07-01）: 112.6 ／ 2015-01-01以降 +15.0% 上昇 ／ 出典: e-Stat:0003427113/cat01=0161,area=13A01</p>
+          </div>
+          <div class="chart-card mini-chart-card">
+            <div class="chart-head"><span class="chart-title">企業物価指数（旧・卸売物価指数）</span></div>
+            <div class="chart-wrap"><svg id="sector-mini-3-1" viewBox="0 0 380 130" preserveAspectRatio="xMidYMid meet"></svg></div>
+            <p class="chart-foot-note">直近（2026-07-01）: 135.8 ／ 2015-01-01以降 +35.4% 上昇 ／ 出典: BOJ:PR01/PRCG20_2200000000</p>
+          </div>
+          <div class="chart-card mini-chart-card">
+            <div class="chart-head"><span class="chart-title">企業向けサービス価格指数</span></div>
+            <div class="chart-wrap"><svg id="sector-mini-3-2" viewBox="0 0 380 130" preserveAspectRatio="xMidYMid meet"></svg></div>
+            <p class="chart-foot-note">直近（2026-07-01）: 115.1 ／ 2015-01-01以降 +20.4% 上昇 ／ 出典: BOJ:PR02/PRCS20_5200000000</p>
+          </div>
+          <div class="chart-card mini-chart-card">
+            <div class="chart-head"><span class="chart-title">GDPデフレーター</span></div>
+            <div class="chart-wrap"><svg id="sector-mini-3-3" viewBox="0 0 380 130" preserveAspectRatio="xMidYMid meet"></svg></div>
+            <p class="chart-foot-note">直近（2026-04-01）: 114.9 ／ 2015-01-01以降 +18.5% 上昇 ／ 出典: e-Stat:0003109787/tab=19,cat01=11</p>
+          </div>
+        </div>
+        <div class="ind-grid">
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">労働力調査</span>
+            <span class="ind-badge easy">機械取得可</span>
+          </div>
+          <p class="ind-desc">完全失業率・就業者数を毎月調査。マクロの労働需給・景気の体温を測る基礎統計。</p>
+          <p class="ind-meta">総務省統計局 ／ 月次</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">一般職業紹介状況（有効求人倍率）</span>
+            <span class="ind-badge manual">手動DL</span>
+          </div>
+          <p class="ind-desc">公共職業安定所（ハローワーク）を通じた求人・求職の状況。有効求人倍率は労働需給の引き締まり具合を示す。</p>
+          <p class="ind-meta">厚生労働省（職業安定業務統計） ／ 月次</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">毎月勤労統計調査</span>
+            <span class="ind-badge easy">機械取得可</span>
+          </div>
+          <p class="ind-desc">賃金・労働時間・雇用の変動を事業所調査で毎月集計。実質賃金の動向を確認できる。</p>
+          <p class="ind-meta">厚生労働省 ／ 月次</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">消費者物価指数（全国）</span>
+            <span class="ind-badge easy">機械取得可</span>
+          </div>
+          <p class="ind-desc">消費者が購入する財・サービスの価格変動。日銀の物価目標（2%）の達成度を測る中心的指標。</p>
+          <p class="ind-meta">総務省統計局 ／ 月次</p>
+        </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="cat-tab-4">
+        <div class="chart-card sector-trend-card">
+          <div class="chart-head">
+            <span class="chart-title">不動産・金融の景況推移: マネーストックM2（平残）</span>
+          </div>
+          <div class="chart-wrap"><svg id="sector-chart-4" viewBox="0 0 720 160" preserveAspectRatio="xMidYMid meet"></svg></div>
+          <p class="chart-foot-note">直近（2026-07-01）: 1297.0兆円 ／ 2024-01-01以降 +4.3% 上昇 ／ 出典: BOJ:MD02/MAM1NAM2M2MO</p>
+          <p class="chart-narrative">マネーストックM2（平残）は2026年7月時点で1297.0兆円となり、起点（1256.9兆円）から3.2%増加しました。2024年10月の安値1250.1兆円以降、緩やかな拡大基調が続いており、市場の流動性は底堅く推移しています。</p>
+        </div>
+        <div class="mini-chart-grid">
+          <div class="chart-card mini-chart-card">
+            <div class="chart-head"><span class="chart-title">マネタリーベース</span></div>
+            <div class="chart-wrap"><svg id="sector-mini-4-0" viewBox="0 0 380 130" preserveAspectRatio="xMidYMid meet"></svg></div>
+            <p class="chart-foot-note">直近（2026-07-01）: 5.54926e+06億円 ／ 2015-01-01以降 +101.5% 上昇 ／ 出典: BOJ:MD01/MABS1AN11</p>
+          </div>
+        </div>
+        <div class="ind-grid">
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">地価公示</span>
+            <span class="ind-badge manual">手動DL</span>
+          </div>
+          <p class="ind-desc">国が毎年評価する標準地の価格。不動産市場・担保価値評価の基準となる公的な地価指標。</p>
+          <p class="ind-meta">国土交通省 ／ 年次（1月1日時点、公表は例年3月下旬）</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">市街地価格指数</span>
+            <span class="ind-badge manual">手動DL</span>
+          </div>
+          <p class="ind-desc">民間調査機関による都市部の地価動向指数。地価公示を補完する高頻度（年2回）の指標。</p>
+          <p class="ind-meta">日本不動産研究所（一般財団法人） ／ 年2回（5月下旬・11月下旬）</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">不動産価格指数</span>
+            <span class="ind-badge easy">機械取得可</span>
+          </div>
+          <p class="ind-desc">実際の不動産取引価格から算出する指数。住宅は月次、商業用不動産は四半期で市場の実勢を反映する。</p>
+          <p class="ind-meta">国土交通省 ／ 月次（住宅）／四半期（商業用不動産）</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">株価指数（TOPIX等、日経平均以外）</span>
+            <span class="ind-badge manual">手動DL</span>
+          </div>
+          <p class="ind-desc">TOPIX等の株価指数。企業の将来収益に対する市場の期待を集約した指標。</p>
+          <p class="ind-meta">日本取引所グループ（JPX） ／ 日次</p>
+        </div>
+        <div class="ind-card">
+          <div class="ind-card-head">
+            <span class="ind-name">マネーストック統計</span>
+            <span class="ind-badge easy">機械取得可</span>
+          </div>
+          <p class="ind-desc">金融機関から経済全体に供給されている資金量。金融緩和・引き締めの度合いを示す。</p>
+          <p class="ind-meta">日本銀行 ／ 月次</p>
+        </div>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="example-box">
+      <p class="example-title">例: 森永乳業（乳製品製造業）の個別株ページの場合</p>
+      <p class="example-lede">業種タームから、このカタログの中から以下がLLMにより自動選択されます（<code>macro/indicators.py</code>）:</p>
+      <ul class="example-list"><li>家計調査</li><li>商業動態統計</li><li>貿易統計（普通貿易統計）</li><li>国際収支統計</li><li>第3次産業活動指数</li><li>企業物価指数（旧・卸売物価指数）</li></ul>
+    </div>
+  </section>
+
+  <section id="appendix" style="margin-bottom:0;">
+    <h2>付録</h2>
+    <p class="appendix-note">本ページの数値は個別企業の投資適格性評価レポートが参照する共通のマクロ前提です。「読み方」「総合見立て」は macro/narrative.py が LLM（Gemini）で自動生成しています。</p>
+  </section>
+
+  <footer>
+    <p class="gen-meta">ページ生成日時: 2026-09-01 16:16 UTC ／ データ最終更新: 2026-09-04</p>
+    <p class="sources">
+      【日本】景気動向指数: 内閣府「景気動向指数」長期系列（e-Stat API, statsDataId 0003446461） ／
+      日経平均株価・10年国債利回り: FRED（series NIKKEI225, IRLTLT01JPM156N） ／
+      USD/JPY・政策金利・名目GDP: FRED ／ コアCPI: e-Stat（総務省統計局）。
+      【米国】景気活動指数: FRED（series CFNAI, CFNAIMA3、原資料はシカゴ連銀） ／
+      S&amp;P500・10年国債利回り: FRED（series SP500, DGS10） ／
+      FF金利: FRED（FEDFUNDS） ／ CPI・コアCPI: FRED（CPIAUCSL, CPILFESL） ／
+      実質GDP成長率: FRED（series A191RL1Q225SBEA、原資料は米商務省BEA）。
+    </p>
+    <p class="disclaimer">本ページは公開統計・市場データの集計とその機械的な読み取りであり、投資助言ではありません。「読み方」「総合見立て」の記述は内閣府・FRB等による公式の基調判断を示すものではなく、特定銘柄の売買判断を示すものでもありません。金融商品取引法上の投資判断は利用者自身の責任で行ってください。</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  const svgNS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs) {
+    const e = document.createElementNS(svgNS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function makeTooltip(container) {
+    const tip = document.createElement('div');
+    tip.className = 'tooltip';
+    container.appendChild(tip);
+    return tip;
+  }
+  function renderLineChart(svgEl, series, opts) {
+    const W = opts.width, H = opts.height;
+    const padL = opts.padL || 44, padR = opts.padR || 64, padT = opts.padT || 16, padB = opts.padB || 28;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const n = series[0].points.length;
+    let allVals = [];
+    series.forEach(s => s.points.forEach(p => allVals.push(p.y)));
+    let vMin = Math.min(...allVals), vMax = Math.max(...allVals);
+    const pad = (vMax - vMin) * 0.12 || 1;
+    vMin -= pad; vMax += pad;
+    const xAt = i => padL + (n === 1 ? 0 : (plotW * i) / (n - 1));
+    const yAt = v => padT + plotH - ((v - vMin) / (vMax - vMin)) * plotH;
+    svgEl.innerHTML = '';
+    svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const gridSteps = 4;
+    for (let i = 0; i <= gridSteps; i++) {
+      const v = vMin + ((vMax - vMin) * i) / gridSteps;
+      const y = yAt(v);
+      svgEl.appendChild(el('line', { x1: padL, x2: W - padR, y1: y, y2: y, class: 'gridline' }));
+      const t = el('text', { x: padL - 8, y: y + 3, class: 'axis-label', 'text-anchor': 'end' });
+      t.textContent = opts.yfmt ? opts.yfmt(v) : Math.round(v);
+      svgEl.appendChild(t);
+    }
+    const labelEvery = opts.labelEvery || 1;
+    for (let i = 0; i < n; i += labelEvery) {
+      const t = el('text', { x: xAt(i), y: H - 6, class: 'axis-label', 'text-anchor': 'middle' });
+      t.textContent = series[0].points[i].label;
+      svgEl.appendChild(t);
+    }
+    series.forEach(s => {
+      const d = s.points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xAt(i)} ${yAt(p.y)}`).join(' ');
+      svgEl.appendChild(el('path', { d, class: 'series-line', stroke: s.color }));
+      const last = s.points[n - 1];
+      svgEl.appendChild(el('circle', { cx: xAt(n - 1), cy: yAt(last.y), class: 'end-dot', fill: s.color }));
+      const lbl = el('text', { x: xAt(n - 1) + 8, y: yAt(last.y) + 4, class: 'direct-label', fill: s.color });
+      lbl.textContent = opts.endLabel ? opts.endLabel(s, last) : last.y;
+      svgEl.appendChild(lbl);
+    });
+    const crosshair = el('line', { x1: 0, x2: 0, y1: padT, y2: padT + plotH, class: 'crosshair-line' });
+    svgEl.appendChild(crosshair);
+    const hoverDots = series.map(s => {
+      const c = el('circle', { class: 'hover-dot', fill: s.color });
+      svgEl.appendChild(c);
+      return c;
+    });
+    const container = svgEl.closest('.chart-wrap');
+    const tip = makeTooltip(container);
+    const hit = el('rect', { x: padL, y: padT, width: plotW, height: plotH, class: 'hit-rect' });
+    svgEl.appendChild(hit);
+    function showAt(i) {
+      const x = xAt(i);
+      crosshair.setAttribute('x1', x); crosshair.setAttribute('x2', x);
+      crosshair.setAttribute('opacity', 1);
+      let rows = '';
+      series.forEach((s, si) => {
+        const p = s.points[i];
+        hoverDots[si].setAttribute('cx', x);
+        hoverDots[si].setAttribute('cy', yAt(p.y));
+        hoverDots[si].setAttribute('opacity', 1);
+        rows += `<div class="tt-row"><span class="tt-k"><span class="tt-key-dot" style="background:${s.color}"></span>${s.name}</span><span class="tt-v">${opts.tipfmt ? opts.tipfmt(p.y) : p.y}</span></div>`;
+      });
+      tip.innerHTML = `<div class="tt-date">${series[0].points[i].label}</div>${rows}`;
+      tip.style.opacity = 1;
+      const rect = container.getBoundingClientRect();
+      const svgRect = svgEl.getBoundingClientRect();
+      const scale = svgRect.width / W;
+      tip.style.left = (svgRect.left - rect.left + x * scale) + 'px';
+      tip.style.top = (svgRect.top - rect.top + yAt(Math.min(...series.map(s => s.points[i].y))) * scale) + 'px';
+    }
+    function hide() {
+      crosshair.setAttribute('opacity', 0);
+      hoverDots.forEach(d => d.setAttribute('opacity', 0));
+      tip.style.opacity = 0;
+    }
+    hit.addEventListener('pointermove', ev => {
+      const svgRect = svgEl.getBoundingClientRect();
+      const scale = W / svgRect.width;
+      const localX = (ev.clientX - svgRect.left) * scale;
+      let i = Math.round(((localX - padL) / plotW) * (n - 1));
+      i = Math.max(0, Math.min(n - 1, i));
+      showAt(i);
+    });
+    hit.addEventListener('pointerleave', hide);
+  }
+
+  const ciData = {"先行指数": [{"m": "2024/1", "v": 109.9}, {"m": "2024/2", "v": 111.3}, {"m": "2024/3", "v": 111.1}, {"m": "2024/4", "v": 110.4}, {"m": "2024/5", "v": 110.8}, {"m": "2024/6", "v": 109.6}, {"m": "2024/7", "v": 109.1}, {"m": "2024/8", "v": 107.3}, {"m": "2024/9", "v": 108.3}, {"m": "2024/10", "v": 108.4}, {"m": "2024/11", "v": 107.7}, {"m": "2024/12", "v": 107.5}, {"m": "2025/1", "v": 107.7}, {"m": "2025/2", "v": 107.1}, {"m": "2025/3", "v": 107.1}, {"m": "2025/4", "v": 104.3}, {"m": "2025/5", "v": 104.3}, {"m": "2025/6", "v": 105.2}, {"m": "2025/7", "v": 106.1}, {"m": "2025/8", "v": 106.9}, {"m": "2025/9", "v": 108.0}, {"m": "2025/10", "v": 109.2}, {"m": "2025/11", "v": 109.6}, {"m": "2025/12", "v": 110.5}, {"m": "2026/1", "v": 112.5}, {"m": "2026/2", "v": 114.3}, {"m": "2026/3", "v": 115.4}, {"m": "2026/4", "v": 116.1}, {"m": "2026/5", "v": 116.5}, {"m": "2026/6", "v": 116.5}], "一致指数": [{"m": "2024/1", "v": 113.0}, {"m": "2024/2", "v": 112.8}, {"m": "2024/3", "v": 113.7}, {"m": "2024/4", "v": 114.5}, {"m": "2024/5", "v": 115.5}, {"m": "2024/6", "v": 114.8}, {"m": "2024/7", "v": 115.5}, {"m": "2024/8", "v": 114.1}, {"m": "2024/9", "v": 114.2}, {"m": "2024/10", "v": 115.9}, {"m": "2024/11", "v": 115.3}, {"m": "2024/12", "v": 116.3}, {"m": "2025/1", "v": 116.2}, {"m": "2025/2", "v": 116.5}, {"m": "2025/3", "v": 115.8}, {"m": "2025/4", "v": 115.7}, {"m": "2025/5", "v": 115.8}, {"m": "2025/6", "v": 115.7}, {"m": "2025/7", "v": 115.0}, {"m": "2025/8", "v": 113.9}, {"m": "2025/9", "v": 115.1}, {"m": "2025/10", "v": 115.7}, {"m": "2025/11", "v": 114.9}, {"m": "2025/12", "v": 114.6}, {"m": "2026/1", "v": 117.9}, {"m": "2026/2", "v": 116.5}, {"m": "2026/3", "v": 116.8}, {"m": "2026/4", "v": 118.1}, {"m": "2026/5", "v": 117.9}, {"m": "2026/6", "v": 118.5}], "遅行指数": [{"m": "2024/1", "v": 106.7}, {"m": "2024/2", "v": 107.8}, {"m": "2024/3", "v": 108.0}, {"m": "2024/4", "v": 107.5}, {"m": "2024/5", "v": 109.0}, {"m": "2024/6", "v": 108.5}, {"m": "2024/7", "v": 109.0}, {"m": "2024/8", "v": 109.5}, {"m": "2024/9", "v": 108.9}, {"m": "2024/10", "v": 109.4}, {"m": "2024/11", "v": 109.7}, {"m": "2024/12", "v": 110.4}, {"m": "2025/1", "v": 111.8}, {"m": "2025/2", "v": 111.8}, {"m": "2025/3", "v": 111.9}, {"m": "2025/4", "v": 113.2}, {"m": "2025/5", "v": 114.2}, {"m": "2025/6", "v": 113.7}, {"m": "2025/7", "v": 113.7}, {"m": "2025/8", "v": 112.7}, {"m": "2025/9", "v": 112.9}, {"m": "2025/10", "v": 112.8}, {"m": "2025/11", "v": 113.1}, {"m": "2025/12", "v": 111.8}, {"m": "2026/1", "v": 112.1}, {"m": "2026/2", "v": 111.9}, {"m": "2026/3", "v": 111.6}, {"m": "2026/4", "v": 111.7}, {"m": "2026/5", "v": 111.3}, {"m": "2026/6", "v": 111.8}]};
+  const ciColors = { "一致指数": cssVar('--series-1'), "先行指数": cssVar('--series-2'), "遅行指数": cssVar('--series-3') };
+  const ciSeries = Object.keys(ciData).map(name => ({
+    name, color: ciColors[name],
+    points: ciData[name].map(d => ({ y: d.v, label: d.m }))
+  }));
+  renderLineChart(document.getElementById('ci-chart'), ciSeries, {
+    width: 760, height: 260, padR: 60, labelEvery: 3,
+    yfmt: v => v.toFixed(0), tipfmt: v => v.toFixed(1),
+    endLabel: (s, last) => `${s.name} ${last.y.toFixed(1)}`,
+  });
+  const ciLegend = document.getElementById('ci-legend');
+  ciSeries.forEach(s => {
+    const item = document.createElement('span'); item.className = 'lg-item';
+    const key = document.createElement('span'); key.className = 'lg-key'; key.style.background = s.color;
+    const label = document.createElement('span'); label.textContent = s.name;
+    item.appendChild(key); item.appendChild(label); ciLegend.appendChild(item);
+  });
+
+  const diData = {"先行指数": {"m": "2026/6", "v": 60.0}, "一致指数": {"m": "2026/6", "v": 72.2}, "遅行指数": {"m": "2026/6", "v": 37.5}};
+  const diOrder = ["先行指数", "一致指数", "遅行指数"];
+  const gaugeRow = document.getElementById('di-gauges');
+  diOrder.forEach(name => {
+    const d = diData[name];
+    if (!d) return;
+    const v = d.v;
+    const expand = v >= 50;
+    const card = document.createElement('div');
+    card.className = 'gauge-card';
+    card.innerHTML = `
+      <div class="gauge-top"><span class="gauge-name">DI ${name}</span><span class="gauge-value">${v.toFixed(1)}</span></div>
+      <div class="gauge-track"><div class="gauge-fill ${expand ? 'expand' : 'contract'}" style="width:${v}%"></div><div class="gauge-mid-tick"></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="gauge-note">${d.m}分</span>
+        <span class="gauge-status ${expand ? 'expand' : 'contract'}">${expand ? '拡大目安（>50）' : '後退目安（<50）'}</span>
+      </div>`;
+    gaugeRow.appendChild(card);
+  });
+
+  const nikkeiSample = [{"date": "2025-08-01", "value": 40839.39}, {"date": "2025-08-08", "value": 40902.95}, {"date": "2025-08-15", "value": 43005.1}, {"date": "2025-08-22", "value": 43078.52}, {"date": "2025-08-29", "value": 42653.95}, {"date": "2025-09-05", "value": 42407.44}, {"date": "2025-09-12", "value": 44016.28}, {"date": "2025-09-19", "value": 45010.47}, {"date": "2025-09-26", "value": 45558.47}, {"date": "2025-10-03", "value": 45046.69}, {"date": "2025-10-10", "value": 48059.97}, {"date": "2025-10-17", "value": 47594.97}, {"date": "2025-10-24", "value": 49150.12}, {"date": "2025-10-31", "value": 51155.22}, {"date": "2025-11-07", "value": 50717.38}, {"date": "2025-11-14", "value": 50895.27}, {"date": "2025-11-21", "value": 49202.88}, {"date": "2025-11-28", "value": 49659.9}, {"date": "2025-12-05", "value": 49998.34}, {"date": "2025-12-12", "value": 50565.04}, {"date": "2025-12-19", "value": 49514.48}, {"date": "2025-12-26", "value": 50463.51}, {"date": "2026-01-02", "value": 50433.2}, {"date": "2026-01-09", "value": 51874.0}, {"date": "2026-01-16", "value": 53984.27}, {"date": "2026-01-23", "value": 53377.01}, {"date": "2026-01-30", "value": 53255.19}, {"date": "2026-02-06", "value": 53948.18}, {"date": "2026-02-13", "value": 57149.07}, {"date": "2026-02-20", "value": 56962.05}, {"date": "2026-02-27", "value": 58376.97}, {"date": "2026-03-06", "value": 55896.15}, {"date": "2026-03-13", "value": 54055.01}, {"date": "2026-03-20", "value": 54015.87}, {"date": "2026-03-27", "value": 52898.82}, {"date": "2026-04-03", "value": 52455.2}, {"date": "2026-04-10", "value": 55194.22}, {"date": "2026-04-17", "value": 58101.73}, {"date": "2026-04-24", "value": 59323.27}, {"date": "2026-05-01", "value": 59813.22}, {"date": "2026-05-08", "value": 62773.75}, {"date": "2026-05-15", "value": 62499.18}, {"date": "2026-05-22", "value": 61238.83}, {"date": "2026-05-29", "value": 65235.26}, {"date": "2026-06-05", "value": 67225.9}, {"date": "2026-06-12", "value": 64771.56}, {"date": "2026-06-19", "value": 70185.56}, {"date": "2026-06-26", "value": 70608.91}, {"date": "2026-07-03", "value": 69696.52}, {"date": "2026-07-10", "value": 68223.06}, {"date": "2026-07-17", "value": 66942.88}, {"date": "2026-07-24", "value": 65845.39}, {"date": "2026-07-31", "value": 62991.95}, {"date": "2026-08-07", "value": 65060.57}, {"date": "2026-08-14", "value": 67879.17}, {"date": "2026-08-21", "value": 66848.11}, {"date": "2026-08-28", "value": 66036.84}];
+  const nikkeiSeries = [{ name: '日経平均株価', color: cssVar('--accent'), points: nikkeiSample.map(d => ({ y: d.value, label: d.date.slice(2).replace('-', '/') })) }];
+  renderLineChart(document.getElementById('nikkei-chart'), nikkeiSeries, {
+    width: 760, height: 240, padR: 70, labelEvery: 8,
+    yfmt: v => Math.round(v).toLocaleString(), tipfmt: v => Math.round(v).toLocaleString() + '円',
+    endLabel: (s, last) => Math.round(last.y).toLocaleString() + '円',
+  });
+
+  const cfnaiRaw = [{"date": "2025-01-01", "value": -0.5}, {"date": "2025-02-01", "value": 0.39}, {"date": "2025-03-01", "value": 0.16}, {"date": "2025-04-01", "value": -0.36}, {"date": "2025-05-01", "value": -0.31}, {"date": "2025-06-01", "value": -0.09}, {"date": "2025-07-01", "value": 0.02}, {"date": "2025-08-01", "value": -0.35}, {"date": "2025-09-01", "value": -0.32}, {"date": "2025-10-01", "value": -0.5}, {"date": "2025-11-01", "value": -0.31}, {"date": "2025-12-01", "value": -0.06}, {"date": "2026-01-01", "value": -0.07}, {"date": "2026-02-01", "value": 0.22}, {"date": "2026-03-01", "value": -0.11}, {"date": "2026-04-01", "value": 0.1}, {"date": "2026-05-01", "value": -0.12}, {"date": "2026-06-01", "value": 0.06}, {"date": "2026-07-01", "value": -0.08}];
+  const cfnaiMa3 = [{"date": "2025-01-01", "value": -0.07}, {"date": "2025-02-01", "value": 0.07}, {"date": "2025-03-01", "value": 0.01}, {"date": "2025-04-01", "value": 0.06}, {"date": "2025-05-01", "value": -0.17}, {"date": "2025-06-01", "value": -0.25}, {"date": "2025-07-01", "value": -0.13}, {"date": "2025-08-01", "value": -0.14}, {"date": "2025-09-01", "value": -0.22}, {"date": "2025-10-01", "value": -0.39}, {"date": "2025-11-01", "value": -0.37}, {"date": "2025-12-01", "value": -0.29}, {"date": "2026-01-01", "value": -0.15}, {"date": "2026-02-01", "value": 0.03}, {"date": "2026-03-01", "value": 0.01}, {"date": "2026-04-01", "value": 0.07}, {"date": "2026-05-01", "value": -0.04}, {"date": "2026-06-01", "value": 0.01}, {"date": "2026-07-01", "value": -0.04}];
+  const cfnaiSeries = [
+    { name: 'CFNAI（月次）', color: cssVar('--series-2'), points: cfnaiRaw.map(d => ({ y: d.value, label: d.date })) },
+    { name: 'CFNAI-MA3（3か月平均）', color: cssVar('--series-1'), points: cfnaiMa3.map(d => ({ y: d.value, label: d.date })) },
+  ];
+  renderLineChart(document.getElementById('cfnai-chart'), cfnaiSeries, {
+    width: 760, height: 240, padR: 60, labelEvery: 3,
+    yfmt: v => v.toFixed(1), tipfmt: v => v.toFixed(2), endLabel: (s, last) => last.y.toFixed(2),
+  });
+  const cfnaiLegend = document.getElementById('cfnai-legend');
+  cfnaiSeries.forEach(s => {
+    const item = document.createElement('span'); item.className = 'lg-item';
+    const key = document.createElement('span'); key.className = 'lg-key'; key.style.background = s.color;
+    const label = document.createElement('span'); label.textContent = s.name;
+    item.appendChild(key); item.appendChild(label); cfnaiLegend.appendChild(item);
+  });
+
+  const sp500Sample = [{"date": "2025-01-03", "value": 5899.9}, {"date": "2025-01-10", "value": 5907.43}, {"date": "2025-01-17", "value": 5912.61}, {"date": "2025-01-24", "value": 6088.89}, {"date": "2025-01-31", "value": 6046.2}, {"date": "2025-02-07", "value": 6040.7}, {"date": "2025-02-14", "value": 6083.32}, {"date": "2025-02-21", "value": 6101.1}, {"date": "2025-02-28", "value": 5942.13}, {"date": "2025-03-07", "value": 5795.84}, {"date": "2025-03-14", "value": 5589.28}, {"date": "2025-03-21", "value": 5659.1}, {"date": "2025-03-28", "value": 5706.13}, {"date": "2025-04-04", "value": 5477.3}, {"date": "2025-04-11", "value": 5226.67}, {"date": "2025-04-18", "value": 5340.25}, {"date": "2025-04-25", "value": 5366.36}, {"date": "2025-05-02", "value": 5589.89}, {"date": "2025-05-09", "value": 5642.48}, {"date": "2025-05-16", "value": 5899.73}, {"date": "2025-05-23", "value": 5878.7}, {"date": "2025-05-30", "value": 5908.49}, {"date": "2025-06-06", "value": 5963.36}, {"date": "2025-06-13", "value": 6017.83}, {"date": "2025-06-20", "value": 5991.14}, {"date": "2025-06-27", "value": 6104.72}, {"date": "2025-07-04", "value": 6227.43}, {"date": "2025-07-11", "value": 6251.79}, {"date": "2025-07-18", "value": 6274.03}, {"date": "2025-07-25", "value": 6345.22}, {"date": "2025-08-01", "value": 6340.19}, {"date": "2025-08-08", "value": 6340.73}, {"date": "2025-08-15", "value": 6440.83}, {"date": "2025-08-22", "value": 6418.68}, {"date": "2025-08-29", "value": 6469.76}, {"date": "2025-09-05", "value": 6461.85}, {"date": "2025-09-12", "value": 6542.31}, {"date": "2025-09-19", "value": 6623.74}, {"date": "2025-09-26", "value": 6647.41}, {"date": "2025-10-03", "value": 6698.4}, {"date": "2025-10-10", "value": 6699.24}, {"date": "2025-10-17", "value": 6652.63}, {"date": "2025-10-24", "value": 6740.0}, {"date": "2025-10-31", "value": 6863.84}, {"date": "2025-11-07", "value": 6773.79}, {"date": "2025-11-14", "value": 6800.31}, {"date": "2025-11-21", "value": 6614.73}, {"date": "2025-11-28", "value": 6783.18}, {"date": "2025-12-05", "value": 6843.85}, {"date": "2025-12-12", "value": 6860.42}, {"date": "2025-12-19", "value": 6789.49}, {"date": "2025-12-26", "value": 6912.57}, {"date": "2026-01-02", "value": 6876.49}, {"date": "2026-01-09", "value": 6931.11}, {"date": "2026-01-16", "value": 6950.42}, {"date": "2026-01-23", "value": 6875.36}, {"date": "2026-01-30", "value": 6962.98}, {"date": "2026-02-06", "value": 6901.53}, {"date": "2026-02-13", "value": 6903.41}, {"date": "2026-02-20", "value": 6873.98}, {"date": "2026-02-27", "value": 6892.34}, {"date": "2026-03-06", "value": 6827.7}, {"date": "2026-03-13", "value": 6731.62}, {"date": "2026-03-20", "value": 6630.63}, {"date": "2026-03-27", "value": 6515.06}, {"date": "2026-04-03", "value": 6507.56}, {"date": "2026-04-10", "value": 6730.61}, {"date": "2026-04-17", "value": 7008.78}, {"date": "2026-04-24", "value": 7116.91}, {"date": "2026-05-01", "value": 7177.56}, {"date": "2026-05-08", "value": 7312.23}, {"date": "2026-05-15", "value": 7433.56}, {"date": "2026-05-22", "value": 7421.76}, {"date": "2026-05-29", "value": 7545.79}, {"date": "2026-06-05", "value": 7546.29}, {"date": "2026-06-12", "value": 7377.03}, {"date": "2026-06-19", "value": 7496.58}, {"date": "2026-06-26", "value": 7381.6}, {"date": "2026-07-03", "value": 7476.57}, {"date": "2026-07-10", "value": 7528.6}, {"date": "2026-07-17", "value": 7524.56}, {"date": "2026-07-24", "value": 7454.34}, {"date": "2026-07-31", "value": 7417.09}, {"date": "2026-08-07", "value": 7705.63}, {"date": "2026-08-14", "value": 7762.91}, {"date": "2026-08-21", "value": 7692.07}, {"date": "2026-08-28", "value": 7689.72}];
+  const sp500Series = [{ name: 'S&P500', color: cssVar('--accent'), points: sp500Sample.map(d => ({ y: d.value, label: d.date.slice(2).replace('-', '/') })) }];
+  renderLineChart(document.getElementById('sp500-chart'), sp500Series, {
+    width: 760, height: 220, padR: 60, labelEvery: 8,
+    yfmt: v => Math.round(v).toLocaleString(), tipfmt: v => Math.round(v).toLocaleString(),
+    endLabel: (s, last) => Math.round(last.y).toLocaleString(),
+  });
+
+  
+  (function () {
+    const pts = [{"date": "2024-01-01", "value": 47.4}, {"date": "2024-02-01", "value": 50.3}, {"date": "2024-03-01", "value": 52.4}, {"date": "2024-04-01", "value": 50.2}, {"date": "2024-05-01", "value": 46.8}, {"date": "2024-06-01", "value": 47.3}, {"date": "2024-07-01", "value": 48.3}, {"date": "2024-08-01", "value": 48.3}, {"date": "2024-09-01", "value": 47.6}, {"date": "2024-10-01", "value": 46.6}, {"date": "2024-11-01", "value": 48.2}, {"date": "2024-12-01", "value": 49.0}, {"date": "2025-01-01", "value": 45.5}, {"date": "2025-02-01", "value": 45.1}, {"date": "2025-03-01", "value": 47.8}, {"date": "2025-04-01", "value": 44.6}, {"date": "2025-05-01", "value": 44.8}, {"date": "2025-06-01", "value": 45.1}, {"date": "2025-07-01", "value": 45.5}, {"date": "2025-08-01", "value": 46.3}, {"date": "2025-09-01", "value": 46.6}, {"date": "2025-10-01", "value": 48.5}, {"date": "2025-11-01", "value": 48.0}, {"date": "2025-12-01", "value": 48.5}, {"date": "2026-01-01", "value": 45.4}, {"date": "2026-02-01", "value": 48.2}, {"date": "2026-03-01", "value": 44.7}, {"date": "2026-04-01", "value": 41.6}, {"date": "2026-05-01", "value": 43.1}, {"date": "2026-06-01", "value": 43.5}, {"date": "2026-07-01", "value": 45.8}];
+    if (!pts.length) return;
+    const series = [{ name: '景気ウォッチャー調査 現状判断DI（全国・全分野）', color: cssVar('--accent'), points: pts.map(d => ({ y: d.value, label: d.date.slice(2, 7) })) }];
+    renderLineChart(document.getElementById('sector-chart-0'), series, {
+      width: 720, height: 160, padR: 60, padT: 10, padB: 22,
+      labelEvery: Math.max(1, Math.floor(pts.length / 6)),
+      yfmt: v => v.toFixed(0),
+      tipfmt: v => v.toLocaleString(),
+      endLabel: (s, last) => last.y.toLocaleString(),
+    });
+  })();
+  (function () {
+    const pts = [{"date": "2015-01-01", "value": 289847.0}, {"date": "2015-02-01", "value": 265632.0}, {"date": "2015-03-01", "value": 317579.0}, {"date": "2015-04-01", "value": 300480.0}, {"date": "2015-05-01", "value": 286433.0}, {"date": "2015-06-01", "value": 268652.0}, {"date": "2015-07-01", "value": 280471.0}, {"date": "2015-08-01", "value": 291156.0}, {"date": "2015-09-01", "value": 274309.0}, {"date": "2015-10-01", "value": 282401.0}, {"date": "2015-11-01", "value": 273268.0}, {"date": "2015-12-01", "value": 318254.0}, {"date": "2016-01-01", "value": 280973.0}, {"date": "2016-02-01", "value": 269774.0}, {"date": "2016-03-01", "value": 300889.0}, {"date": "2016-04-01", "value": 298520.0}, {"date": "2016-05-01", "value": 281827.0}, {"date": "2016-06-01", "value": 261452.0}, {"date": "2016-07-01", "value": 278067.0}, {"date": "2016-08-01", "value": 276338.0}, {"date": "2016-09-01", "value": 267119.0}, {"date": "2016-10-01", "value": 281961.0}, {"date": "2016-11-01", "value": 270848.0}, {"date": "2016-12-01", "value": 318488.0}, {"date": "2017-01-01", "value": 279249.0}, {"date": "2017-02-01", "value": 260644.0}, {"date": "2017-03-01", "value": 297942.0}, {"date": "2017-04-01", "value": 295929.0}, {"date": "2017-05-01", "value": 283056.0}, {"date": "2017-06-01", "value": 268802.0}, {"date": "2017-07-01", "value": 279197.0}, {"date": "2017-08-01", "value": 280320.0}, {"date": "2017-09-01", "value": 268802.0}, {"date": "2017-10-01", "value": 282872.0}, {"date": "2017-11-01", "value": 277361.0}, {"date": "2017-12-01", "value": 322157.0}, {"date": "2018-01-01", "value": 289703.0}, {"date": "2018-02-01", "value": 265614.0}, {"date": "2018-03-01", "value": 301230.0}, {"date": "2018-04-01", "value": 294439.0}, {"date": "2018-05-01", "value": 281307.0}, {"date": "2018-06-01", "value": 267641.0}, {"date": "2018-07-01", "value": 283387.0}, {"date": "2018-08-01", "value": 292481.0}, {"date": "2018-09-01", "value": 271273.0}, {"date": "2018-10-01", "value": 290396.0}, {"date": "2018-11-01", "value": 281041.0}, {"date": "2018-12-01", "value": 329271.0}, {"date": "2019-01-01", "value": 296345.0}, {"date": "2019-02-01", "value": 271232.0}, {"date": "2019-03-01", "value": 309274.0}, {"date": "2019-04-01", "value": 301136.0}, {"date": "2019-05-01", "value": 300901.0}, {"date": "2019-06-01", "value": 276882.0}, {"date": "2019-07-01", "value": 288026.0}, {"date": "2019-08-01", "value": 296327.0}, {"date": "2019-09-01", "value": 300609.0}, {"date": "2019-10-01", "value": 279671.0}, {"date": "2019-11-01", "value": 278765.0}, {"date": "2019-12-01", "value": 321380.0}, {"date": "2020-01-01", "value": 287173.0}, {"date": "2020-02-01", "value": 271735.0}, {"date": "2020-03-01", "value": 292214.0}, {"date": "2020-04-01", "value": 267922.0}, {"date": "2020-05-01", "value": 252017.0}, {"date": "2020-06-01", "value": 273699.0}, {"date": "2020-07-01", "value": 266897.0}, {"date": "2020-08-01", "value": 276360.0}, {"date": "2020-09-01", "value": 269863.0}, {"date": "2020-10-01", "value": 283508.0}, {"date": "2020-11-01", "value": 278718.0}, {"date": "2020-12-01", "value": 315007.0}, {"date": "2021-01-01", "value": 267760.0}, {"date": "2021-02-01", "value": 252451.0}, {"date": "2021-03-01", "value": 309800.0}, {"date": "2021-04-01", "value": 301043.0}, {"date": "2021-05-01", "value": 281063.0}, {"date": "2021-06-01", "value": 260285.0}, {"date": "2021-07-01", "value": 267710.0}, {"date": "2021-08-01", "value": 266638.0}, {"date": "2021-09-01", "value": 265306.0}, {"date": "2021-10-01", "value": 281996.0}, {"date": "2021-11-01", "value": 277029.0}, {"date": "2021-12-01", "value": 317206.0}, {"date": "2022-01-01", "value": 287801.0}, {"date": "2022-02-01", "value": 257887.0}, {"date": "2022-03-01", "value": 307261.0}, {"date": "2022-04-01", "value": 304510.0}, {"date": "2022-05-01", "value": 287687.0}, {"date": "2022-06-01", "value": 276885.0}, {"date": "2022-07-01", "value": 285313.0}, {"date": "2022-08-01", "value": 289974.0}, {"date": "2022-09-01", "value": 280999.0}, {"date": "2022-10-01", "value": 298006.0}, {"date": "2022-11-01", "value": 285947.0}, {"date": "2022-12-01", "value": 328114.0}, {"date": "2023-01-01", "value": 301646.0}, {"date": "2023-02-01", "value": 272214.0}, {"date": "2023-03-01", "value": 312758.0}, {"date": "2023-04-01", "value": 303076.0}, {"date": "2023-05-01", "value": 286443.0}, {"date": "2023-06-01", "value": 275545.0}, {"date": "2023-07-01", "value": 281736.0}, {"date": "2023-08-01", "value": 293161.0}, {"date": "2023-09-01", "value": 282969.0}, {"date": "2023-10-01", "value": 301974.0}, {"date": "2023-11-01", "value": 286922.0}, {"date": "2023-12-01", "value": 329518.0}, {"date": "2024-01-01", "value": 289467.0}, {"date": "2024-02-01", "value": 279868.0}, {"date": "2024-03-01", "value": 318713.0}, {"date": "2024-04-01", "value": 313300.0}, {"date": "2024-05-01", "value": 290328.0}, {"date": "2024-06-01", "value": 280888.0}, {"date": "2024-07-01", "value": 290931.0}, {"date": "2024-08-01", "value": 297487.0}, {"date": "2024-09-01", "value": 287963.0}, {"date": "2024-10-01", "value": 305819.0}, {"date": "2024-11-01", "value": 295518.0}, {"date": "2024-12-01", "value": 352633.0}, {"date": "2025-01-01", "value": 305521.0}, {"date": "2025-02-01", "value": 290511.0}, {"date": "2025-03-01", "value": 339232.0}, {"date": "2025-04-01", "value": 325717.0}, {"date": "2025-05-01", "value": 316085.0}, {"date": "2025-06-01", "value": 295419.0}, {"date": "2025-07-01", "value": 305694.0}, {"date": "2025-08-01", "value": 313977.0}, {"date": "2025-09-01", "value": 303214.0}, {"date": "2025-10-01", "value": 306872.0}, {"date": "2025-11-01", "value": 314242.0}, {"date": "2025-12-01", "value": 351522.0}, {"date": "2026-01-01", "value": 307584.0}, {"date": "2026-02-01", "value": 289391.0}, {"date": "2026-03-01", "value": 334701.0}, {"date": "2026-04-01", "value": 328969.0}, {"date": "2026-05-01", "value": 320345.0}, {"date": "2026-06-01", "value": 290886.0}];
+    if (!pts.length) return;
+    const series = [{ name: '家計調査 消費支出（二人以上の世帯）', color: cssVar('--accent'), points: pts.map(d => ({ y: d.value, label: d.date.slice(2, 7) })) }];
+    renderLineChart(document.getElementById('sector-mini-0-0'), series, {
+      width: 380, height: 130, padR: 40, padT: 8, padB: 20,
+      labelEvery: Math.max(1, Math.floor(pts.length / 4)),
+      yfmt: v => v.toFixed(0),
+      tipfmt: v => v.toLocaleString(),
+      endLabel: (s, last) => last.y.toLocaleString(),
+    });
+  })();
+  (function () {
+    const pts = [{"date": "2015-01-01", "value": 39.0}, {"date": "2015-02-01", "value": 40.8}, {"date": "2015-03-01", "value": 41.3}, {"date": "2015-04-01", "value": 41.9}, {"date": "2015-05-01", "value": 41.4}, {"date": "2015-06-01", "value": 41.6}, {"date": "2015-07-01", "value": 41.0}, {"date": "2015-08-01", "value": 41.7}, {"date": "2015-09-01", "value": 40.8}, {"date": "2015-10-01", "value": 41.6}, {"date": "2015-11-01", "value": 42.4}, {"date": "2015-12-01", "value": 42.3}, {"date": "2016-01-01", "value": 42.0}, {"date": "2016-02-01", "value": 40.0}, {"date": "2016-03-01", "value": 41.3}, {"date": "2016-04-01", "value": 41.1}, {"date": "2016-05-01", "value": 41.0}, {"date": "2016-06-01", "value": 41.9}, {"date": "2016-07-01", "value": 41.6}, {"date": "2016-08-01", "value": 42.2}, {"date": "2016-09-01", "value": 43.1}, {"date": "2016-10-01", "value": 42.4}, {"date": "2016-11-01", "value": 40.8}, {"date": "2016-12-01", "value": 42.7}, {"date": "2017-01-01", "value": 42.7}, {"date": "2017-02-01", "value": 42.9}, {"date": "2017-03-01", "value": 43.8}, {"date": "2017-04-01", "value": 43.5}, {"date": "2017-05-01", "value": 43.7}, {"date": "2017-06-01", "value": 43.3}, {"date": "2017-07-01", "value": 44.1}, {"date": "2017-08-01", "value": 43.7}, {"date": "2017-09-01", "value": 44.1}, {"date": "2017-10-01", "value": 44.6}, {"date": "2017-11-01", "value": 44.5}, {"date": "2017-12-01", "value": 44.3}, {"date": "2018-01-01", "value": 44.3}, {"date": "2018-02-01", "value": 44.1}, {"date": "2018-03-01", "value": 44.1}, {"date": "2018-04-01", "value": 43.8}, {"date": "2018-05-01", "value": 44.1}, {"date": "2018-06-01", "value": 43.7}, {"date": "2018-07-01", "value": 43.8}, {"date": "2018-08-01", "value": 43.8}, {"date": "2018-09-01", "value": 43.4}, {"date": "2018-10-01", "value": 43.0}, {"date": "2018-11-01", "value": 42.6}, {"date": "2018-12-01", "value": 42.4}, {"date": "2019-01-01", "value": 41.5}, {"date": "2019-02-01", "value": 41.3}, {"date": "2019-03-01", "value": 40.2}, {"date": "2019-04-01", "value": 40.5}, {"date": "2019-05-01", "value": 39.8}, {"date": "2019-06-01", "value": 38.4}, {"date": "2019-07-01", "value": 38.0}, {"date": "2019-08-01", "value": 37.7}, {"date": "2019-09-01", "value": 35.7}, {"date": "2019-10-01", "value": 36.2}, {"date": "2019-11-01", "value": 38.6}, {"date": "2019-12-01", "value": 38.9}, {"date": "2020-01-01", "value": 39.0}, {"date": "2020-02-01", "value": 38.2}, {"date": "2020-03-01", "value": 30.8}, {"date": "2020-04-01", "value": 21.9}, {"date": "2020-05-01", "value": 24.5}, {"date": "2020-06-01", "value": 28.1}, {"date": "2020-07-01", "value": 29.6}, {"date": "2020-08-01", "value": 29.8}, {"date": "2020-09-01", "value": 32.7}, {"date": "2020-10-01", "value": 33.2}, {"date": "2020-11-01", "value": 33.5}, {"date": "2020-12-01", "value": 31.6}, {"date": "2021-01-01", "value": 29.8}, {"date": "2021-02-01", "value": 33.7}, {"date": "2021-03-01", "value": 35.9}, {"date": "2021-04-01", "value": 35.3}, {"date": "2021-05-01", "value": 34.5}, {"date": "2021-06-01", "value": 37.1}, {"date": "2021-07-01", "value": 37.6}, {"date": "2021-08-01", "value": 37.1}, {"date": "2021-09-01", "value": 37.8}, {"date": "2021-10-01", "value": 39.0}, {"date": "2021-11-01", "value": 39.3}, {"date": "2021-12-01", "value": 38.6}, {"date": "2022-01-01", "value": 36.6}, {"date": "2022-02-01", "value": 35.1}, {"date": "2022-03-01", "value": 32.1}, {"date": "2022-04-01", "value": 32.4}, {"date": "2022-05-01", "value": 33.5}, {"date": "2022-06-01", "value": 31.8}, {"date": "2022-07-01", "value": 30.1}, {"date": "2022-08-01", "value": 32.4}, {"date": "2022-09-01", "value": 31.1}, {"date": "2022-10-01", "value": 30.6}, {"date": "2022-11-01", "value": 29.8}, {"date": "2022-12-01", "value": 30.7}, {"date": "2023-01-01", "value": 31.1}, {"date": "2023-02-01", "value": 30.9}, {"date": "2023-03-01", "value": 33.5}, {"date": "2023-04-01", "value": 35.3}, {"date": "2023-05-01", "value": 36.6}, {"date": "2023-06-01", "value": 36.4}, {"date": "2023-07-01", "value": 37.2}, {"date": "2023-08-01", "value": 36.4}, {"date": "2023-09-01", "value": 35.5}, {"date": "2023-10-01", "value": 35.9}, {"date": "2023-11-01", "value": 36.0}, {"date": "2023-12-01", "value": 36.7}, {"date": "2024-01-01", "value": 37.7}, {"date": "2024-02-01", "value": 38.4}, {"date": "2024-03-01", "value": 39.2}, {"date": "2024-04-01", "value": 38.5}, {"date": "2024-05-01", "value": 37.1}, {"date": "2024-06-01", "value": 36.9}, {"date": "2024-07-01", "value": 37.2}, {"date": "2024-08-01", "value": 36.9}, {"date": "2024-09-01", "value": 37.0}, {"date": "2024-10-01", "value": 36.1}, {"date": "2024-11-01", "value": 36.0}, {"date": "2024-12-01", "value": 35.6}, {"date": "2025-01-01", "value": 34.8}, {"date": "2025-02-01", "value": 34.4}, {"date": "2025-03-01", "value": 33.8}, {"date": "2025-04-01", "value": 31.5}, {"date": "2025-05-01", "value": 33.3}, {"date": "2025-06-01", "value": 34.7}, {"date": "2025-07-01", "value": 34.0}, {"date": "2025-08-01", "value": 34.9}, {"date": "2025-09-01", "value": 35.4}, {"date": "2025-10-01", "value": 35.9}, {"date": "2025-11-01", "value": 37.2}, {"date": "2025-12-01", "value": 36.9}, {"date": "2026-01-01", "value": 37.6}, {"date": "2026-02-01", "value": 39.7}, {"date": "2026-03-01", "value": 33.3}, {"date": "2026-04-01", "value": 32.2}, {"date": "2026-05-01", "value": 33.6}, {"date": "2026-06-01", "value": 33.8}];
+    if (!pts.length) return;
+    const series = [{ name: '消費者態度指数（景気動向指数 個別系列）', color: cssVar('--accent'), points: pts.map(d => ({ y: d.value, label: d.date.slice(2, 7) })) }];
+    renderLineChart(document.getElementById('sector-mini-0-1'), series, {
+      width: 380, height: 130, padR: 40, padT: 8, padB: 20,
+      labelEvery: Math.max(1, Math.floor(pts.length / 4)),
+      yfmt: v => v.toFixed(0),
+      tipfmt: v => v.toLocaleString(),
+      endLabel: (s, last) => last.y.toLocaleString(),
+    });
+  })();
+  (function () {
+    const pts = [{"date": "2024-01-01", "value": 7.1}, {"date": "2024-04-01", "value": 9.7}, {"date": "2024-07-01", "value": 6.1}, {"date": "2024-10-01", "value": 7.2}, {"date": "2025-01-01", "value": 7.0}, {"date": "2025-04-01", "value": 9.6}, {"date": "2025-07-01", "value": 7.3}, {"date": "2025-10-01", "value": 7.5}, {"date": "2026-01-01", "value": 8.0}, {"date": "2026-04-01", "value": 11.3}];
+    if (!pts.length) return;
+    const series = [{ name: '売上高経常利益率（全産業except金融保険業・全規模）', color: cssVar('--accent'), points: pts.map(d => ({ y: d.value, label: d.date.slice(2, 7) })) }];
+    renderLineChart(document.getElementById('sector-chart-1'), series, {
+      width: 720, height: 160, padR: 60, padT: 10, padB: 22,
+      labelEvery: Math.max(1, Math.floor(pts.length / 6)),
+      yfmt: v => v.toFixed(1),
+      tipfmt: v => v.toLocaleString(),
+      endLabel: (s, last) => last.y.toLocaleString(),
+    });
+  })();
+  (function () {
+    const pts = [{"date": "2015-01-01", "value": 12}, {"date": "2015-04-01", "value": 15}, {"date": "2015-07-01", "value": 12}, {"date": "2015-10-01", "value": 12}, {"date": "2016-01-01", "value": 6}, {"date": "2016-04-01", "value": 6}, {"date": "2016-07-01", "value": 6}, {"date": "2016-10-01", "value": 10}, {"date": "2017-01-01", "value": 12}, {"date": "2017-04-01", "value": 17}, {"date": "2017-07-01", "value": 22}, {"date": "2017-10-01", "value": 25}, {"date": "2018-01-01", "value": 24}, {"date": "2018-04-01", "value": 21}, {"date": "2018-07-01", "value": 19}, {"date": "2018-10-01", "value": 19}, {"date": "2019-01-01", "value": 12}, {"date": "2019-04-01", "value": 7}, {"date": "2019-07-01", "value": 5}, {"date": "2019-10-01", "value": 0}, {"date": "2020-01-01", "value": -8}, {"date": "2020-04-01", "value": -34}, {"date": "2020-07-01", "value": -27}, {"date": "2020-10-01", "value": -10}, {"date": "2021-01-01", "value": 5}, {"date": "2021-04-01", "value": 14}, {"date": "2021-07-01", "value": 18}, {"date": "2021-10-01", "value": 18}, {"date": "2022-01-01", "value": 14}, {"date": "2022-04-01", "value": 9}, {"date": "2022-07-01", "value": 8}, {"date": "2022-10-01", "value": 7}, {"date": "2023-01-01", "value": 1}, {"date": "2023-04-01", "value": 5}, {"date": "2023-07-01", "value": 9}, {"date": "2023-10-01", "value": 12}, {"date": "2024-01-01", "value": 11}, {"date": "2024-04-01", "value": 13}, {"date": "2024-07-01", "value": 13}, {"date": "2024-10-01", "value": 14}, {"date": "2025-01-01", "value": 12}, {"date": "2025-04-01", "value": 13}, {"date": "2025-07-01", "value": 14}, {"date": "2025-10-01", "value": 15}, {"date": "2026-01-01", "value": 17}, {"date": "2026-04-01", "value": 22}];
+    if (!pts.length) return;
+    const series = [{ name: '日銀短観 業況判断DI（大企業・製造業・実績）', color: cssVar('--accent'), points: pts.map(d => ({ y: d.value, label: d.date.slice(2, 7) })) }];
+    renderLineChart(document.getElementById('sector-mini-1-0'), series, {
+      width: 380, height: 130, padR: 40, padT: 8, padB: 20,
+      labelEvery: Math.max(1, Math.floor(pts.length / 4)),
+      yfmt: v => v.toFixed(0),
+      tipfmt: v => v.toLocaleString(),
+      endLabel: (s, last) => last.y.toLocaleString(),
+    });
+  })();
+  (function () {
+    const pts = [{"date": "2015-01-01", "value": 8.7}, {"date": "2015-04-01", "value": 9.8}, {"date": "2015-07-01", "value": 10.5}, {"date": "2015-10-01", "value": 5.6}, {"date": "2016-01-01", "value": -9.8}, {"date": "2016-04-01", "value": -9.5}, {"date": "2016-07-01", "value": -0.9}, {"date": "2016-10-01", "value": 3.2}, {"date": "2017-01-01", "value": 5.2}, {"date": "2017-04-01", "value": 4.8}, {"date": "2017-07-01", "value": 6.9}, {"date": "2017-10-01", "value": 13.6}, {"date": "2018-01-01", "value": 8.6}, {"date": "2018-04-01", "value": 7.2}, {"date": "2018-07-01", "value": 6.9}, {"date": "2018-10-01", "value": 4.7}, {"date": "2019-01-01", "value": -1.9}, {"date": "2019-04-01", "value": -3.6}, {"date": "2019-07-01", "value": -1.6}, {"date": "2019-10-01", "value": -14.6}, {"date": "2020-01-01", "value": -20.9}, {"date": "2020-04-01", "value": -71.2}, {"date": "2020-07-01", "value": -14.6}, {"date": "2020-10-01", "value": 5.2}, {"date": "2021-01-01", "value": -21.8}, {"date": "2021-04-01", "value": -13.7}, {"date": "2021-07-01", "value": -1.4}, {"date": "2021-10-01", "value": 22.0}, {"date": "2022-01-01", "value": -16.3}, {"date": "2022-04-01", "value": 0.4}, {"date": "2022-07-01", "value": -1.8}, {"date": "2022-10-01", "value": 0.1}, {"date": "2023-01-01", "value": -2.9}, {"date": "2023-04-01", "value": 15.2}, {"date": "2023-07-01", "value": 13.3}, {"date": "2023-10-01", "value": 7.4}, {"date": "2024-01-01", "value": 8.0}, {"date": "2024-04-01", "value": 5.8}, {"date": "2024-07-01", "value": 5.5}, {"date": "2024-10-01", "value": 4.2}, {"date": "2025-01-01", "value": 3.1}, {"date": "2025-04-01", "value": -6.2}, {"date": "2025-07-01", "value": 1.5}, {"date": "2025-10-01", "value": 6.9}, {"date": "2026-01-01", "value": 8.0}, {"date": "2026-04-01", "value": -4.5}];
+    if (!pts.length) return;
+    const series = [{ name: '法人企業景気予測調査 国内景況判断BSI（大企業・全産業・当期）', color: cssVar('--accent'), points: pts.map(d => ({ y: d.value, label: d.date.slice(2, 7) })) }];
+    renderLineChart(document.getElementById('sector-mini-1-1'), series, {
+      width: 380, height: 130, padR: 40, padT: 8, padB: 20,
+      labelEvery: Math.max(1, Math.floor(pts.length / 4)),
+      yfmt: v => v.toFixed(0),
+      tipfmt: v => v.toLocaleString(),
+      endLabel: (s, last) => last.y.toLocaleString(),
+    });
+  })();
+  (function () {
+    const pts = [{"date": "2024-01-01", "value": 835842.33346}, {"date": "2024-02-01", "value": 881182.7375}, {"date": "2024-03-01", "value": 895485.08407}, {"date": "2024-04-01", "value": 875581.04059}, {"date": "2024-05-01", "value": 860164.15709}, {"date": "2024-06-01", "value": 874428.59326}, {"date": "2024-07-01", "value": 876135.24474}, {"date": "2024-08-01", "value": 871779.18059}, {"date": "2024-09-01", "value": 863102.24536}, {"date": "2024-10-01", "value": 870726.61067}, {"date": "2024-11-01", "value": 903131.52931}, {"date": "2024-12-01", "value": 885126.71592}, {"date": "2025-01-01", "value": 867461.54461}, {"date": "2025-02-01", "value": 895046.18113}, {"date": "2025-03-01", "value": 989434.95408}, {"date": "2025-04-01", "value": 917406.47558}, {"date": "2025-05-01", "value": 915254.97434}, {"date": "2025-06-01", "value": 936048.56205}, {"date": "2025-07-01", "value": 906405.23936}, {"date": "2025-08-01", "value": 903152.35687}, {"date": "2025-09-01", "value": 931808.97835}, {"date": "2025-10-01", "value": 985965.92879}, {"date": "2025-11-01", "value": 895644.34265}, {"date": "2025-12-01", "value": 1039968.83779}, {"date": "2026-01-01", "value": 982428.4098}, {"date": "2026-02-01", "value": 1115865.90544}, {"date": "2026-03-01", "value": 1010890.92006}, {"date": "2026-04-01", "value": 1098510.48004}, {"date": "2026-05-01", "value": 961973.8173}, {"date": "2026-06-01", "value": 1055761.76106}];
+    if (!pts.length) return;
+    const series = [{ name: 'コア機械受注（民需、船舶・電力除く、季調系列）', color: cssVar('--accent'), points: pts.map(d => ({ y: d.value, label: d.date.slice(2, 7) })) }];
+    renderLineChart(document.getElementById('sector-chart-2'), series, {
+      width: 720, height: 160, padR: 60, padT: 10, padB: 22,
+      labelEvery: Math.max(1, Math.floor(pts.length / 6)),
+      yfmt: v => v.toFixed(0),
+      tipfmt: v => v.toLocaleString(),
+      endLabel: (s, last) => last.y.toLocaleString(),
+    });
+  })();
+  (function () {
+    const pts = [{"date": "2015-01-01", "value": 929.66535866}, {"date": "2015-02-01", "value": 14660.06336511}, {"date": "2015-03-01", "value": 27519.26268973}, {"date": "2015-04-01", "value": 13717.85960308}, {"date": "2015-05-01", "value": 18813.68940562}, {"date": "2015-06-01", "value": 6587.33651824}, {"date": "2015-07-01", "value": 18482.78059089}, {"date": "2015-08-01", "value": 16581.49737408}, {"date": "2015-09-01", "value": 14846.95741197}, {"date": "2015-10-01", "value": 14019.20620955}, {"date": "2015-11-01", "value": 10759.10859076}, {"date": "2015-12-01", "value": 8276.61668492}, {"date": "2016-01-01", "value": 6394.85118887}, {"date": "2016-02-01", "value": 24364.32501714}, {"date": "2016-03-01", "value": 30112.39777133}, {"date": "2016-04-01", "value": 19189.14191168}, {"date": "2016-05-01", "value": 18827.68886949}, {"date": "2016-06-01", "value": 10972.87788887}, {"date": "2016-07-01", "value": 20997.5693476}, {"date": "2016-08-01", "value": 20938.52092746}, {"date": "2016-09-01", "value": 19527.73339597}, {"date": "2016-10-01", "value": 16454.54490305}, {"date": "2016-11-01", "value": 14716.36838256}, {"date": "2016-12-01", "value": 11413.53074793}, {"date": "2017-01-01", "value": 2290.37877583}, {"date": "2017-02-01", "value": 30322.0932122}, {"date": "2017-03-01", "value": 31120.98982152}, {"date": "2017-04-01", "value": 20116.8391555}, {"date": "2017-05-01", "value": 17777.83827244}, {"date": "2017-06-01", "value": 10122.44341443}, {"date": "2017-07-01", "value": 24614.47497976}, {"date": "2017-08-01", "value": 25111.88132269}, {"date": "2017-09-01", "value": 22804.72399435}, {"date": "2017-10-01", "value": 21893.56019465}, {"date": "2017-11-01", "value": 13706.8810966}, {"date": "2017-12-01", "value": 7897.14448532}, {"date": "2018-01-01", "value": 6288.64945123}, {"date": "2018-02-01", "value": 21570.00118451}, {"date": "2018-03-01", "value": 32090.54080827}, {"date": "2018-04-01", "value": 19172.21449267}, {"date": "2018-05-01", "value": 19221.05880548}, {"date": "2018-06-01", "value": 11864.41575703}, {"date": "2018-07-01", "value": 20233.330299}, {"date": "2018-08-01", "value": 18097.04402473}, {"date": "2018-09-01", "value": 19801.00238248}, {"date": "2018-10-01", "value": 13285.95818811}, {"date": "2018-11-01", "value": 8926.79514832}, {"date": "2018-12-01", "value": 4495.94871144}, {"date": "2019-01-01", "value": 4956.48344478}, {"date": "2019-02-01", "value": 25403.00071306}, {"date": "2019-03-01", "value": 28379.80125996}, {"date": "2019-04-01", "value": 16540.18897398}, {"date": "2019-05-01", "value": 16347.64557844}, {"date": "2019-06-01", "value": 10993.69842338}, {"date": "2019-07-01", "value": 20394.88095751}, {"date": "2019-08-01", "value": 20309.21515886}, {"date": "2019-09-01", "value": 14147.69336896}, {"date": "2019-10-01", "value": 17168.02864485}, {"date": "2019-11-01", "value": 12344.2909298}, {"date": "2019-12-01", "value": 5528.04729114}, {"date": "2020-01-01", "value": 4825.79201388}, {"date": "2020-02-01", "value": 29742.3964977}, {"date": "2020-03-01", "value": 18370.47884717}, {"date": "2020-04-01", "value": 16.33734119}, {"date": "2020-05-01", "value": 9215.04269617}, {"date": "2020-06-01", "value": -302.02879048}, {"date": "2020-07-01", "value": 13798.15606897}, {"date": "2020-08-01", "value": 19530.44630874}, {"date": "2020-09-01", "value": 15645.84607303}, {"date": "2020-10-01", "value": 19737.3975954}, {"date": "2020-11-01", "value": 17725.55872535}, {"date": "2020-12-01", "value": 11611.25700762}, {"date": "2021-01-01", "value": 6173.59066112}, {"date": "2021-02-01", "value": 29892.796903}, {"date": "2021-03-01", "value": 26298.75574209}, {"date": "2021-04-01", "value": 17722.60156821}, {"date": "2021-05-01", "value": 24323.74755529}, {"date": "2021-06-01", "value": 13382.91256806}, {"date": "2021-07-01", "value": 23325.72557245}, {"date": "2021-08-01", "value": 21171.35452903}, {"date": "2021-09-01", "value": 16346.82620197}, {"date": "2021-10-01", "value": 17074.72002237}, {"date": "2021-11-01", "value": 15565.93684126}, {"date": "2021-12-01", "value": 3388.06430062}, {"date": "2022-01-01", "value": -6603.14658538}, {"date": "2022-02-01", "value": 22602.55355038}, {"date": "2022-03-01", "value": 32918.43244641}, {"date": "2022-04-01", "value": 10601.98274795}, {"date": "2022-05-01", "value": 7557.10619389}, {"date": "2022-06-01", "value": 4836.95899956}, {"date": "2022-07-01", "value": 8196.69653234}, {"date": "2022-08-01", "value": 6216.92792955}, {"date": "2022-09-01", "value": 7894.60444802}, {"date": "2022-10-01", "value": -517.2689155}, {"date": "2022-11-01", "value": 17961.82854768}, {"date": "2022-12-01", "value": 2758.82035746}, {"date": "2023-01-01", "value": -20690.57860346}, {"date": "2023-02-01", "value": 22821.49275678}, {"date": "2023-03-01", "value": 23455.18891318}, {"date": "2023-04-01", "value": 18891.74763074}, {"date": "2023-05-01", "value": 21771.34360479}, {"date": "2023-06-01", "value": 17037.14483831}, {"date": "2023-07-01", "value": 29381.96285423}, {"date": "2023-08-01", "value": 23930.69252905}, {"date": "2023-09-01", "value": 29655.03723549}, {"date": "2023-10-01", "value": 27901.20650978}, {"date": "2023-11-01", "value": 21295.87129565}, {"date": "2023-12-01", "value": 9303.80997912}, {"date": "2024-01-01", "value": 3118.38756973}, {"date": "2024-02-01", "value": 27498.10722403}, {"date": "2024-03-01", "value": 34425.83502724}, {"date": "2024-04-01", "value": 20960.85856075}, {"date": "2024-05-01", "value": 29177.76930045}, {"date": "2024-06-01", "value": 19152.60566541}, {"date": "2024-07-01", "value": 35704.25763855}, {"date": "2024-08-01", "value": 38454.48521972}, {"date": "2024-09-01", "value": 17075.19727192}, {"date": "2024-10-01", "value": 23538.46578653}, {"date": "2024-11-01", "value": 33060.66027448}, {"date": "2024-12-01", "value": 10606.89639524}, {"date": "2025-01-01", "value": -3052.92590313}, {"date": "2025-02-01", "value": 39383.6231526}, {"date": "2025-03-01", "value": 36253.42586264}, {"date": "2025-04-01", "value": 23700.34989018}, {"date": "2025-05-01", "value": 33204.9212964}, {"date": "2025-06-01", "value": 12817.55703448}, {"date": "2025-07-01", "value": 25862.76348432}, {"date": "2025-08-01", "value": 36281.13507809}, {"date": "2025-09-01", "value": 44446.73840442}, {"date": "2025-10-01", "value": 27434.55704374}, {"date": "2025-11-01", "value": 36763.80544288}, {"date": "2025-12-01", "value": 9254.46171155}, {"date": "2026-01-01", "value": 9364.6405458}, {"date": "2026-02-01", "value": 39334.730528}, {"date": "2026-03-01", "value": 47754.43599918}, {"date": "2026-04-01", "value": 39078.47982356}, {"date": "2026-05-01", "value": 39682.53973505}, {"date": "2026-06-01", "value": -922.67445095}];
+    if (!pts.length) return;
+    const series = [{ name: '国際収支統計 経常収支', color: cssVar('--accent'), points: pts.map(d => ({ y: d.value, label: d.date.slice(2, 7) })) }];
+    renderLineChart(document.getElementById('sector-mini-2-0'), series, {
+      width: 380, height: 130, padR: 40, padT: 8, padB: 20,
+      labelEvery: Math.max(1, Math.floor(pts.length / 4)),
+      yfmt: v => v.toFixed(0),
+      tipfmt: v => v.toLocaleString(),
+      endLabel: (s, last) => last.y.toLocaleString(),
+    });
+  })();
+  (function () {
+    const pts = [{"date": "2018-01-01", "value": 128.8}, {"date": "2018-02-01", "value": 129.4}, {"date": "2018-03-01", "value": 129.5}, {"date": "2018-04-01", "value": 130.0}, {"date": "2018-05-01", "value": 130.3}, {"date": "2018-06-01", "value": 129.8}, {"date": "2018-07-01", "value": 125.0}, {"date": "2018-08-01", "value": 128.5}, {"date": "2018-09-01", "value": 124.1}, {"date": "2018-10-01", "value": 127.5}, {"date": "2018-11-01", "value": 128.4}, {"date": "2018-12-01", "value": 127.6}, {"date": "2019-01-01", "value": 123.7}, {"date": "2019-02-01", "value": 123.6}, {"date": "2019-03-01", "value": 126.0}, {"date": "2019-04-01", "value": 125.1}, {"date": "2019-05-01", "value": 123.5}, {"date": "2019-06-01", "value": 124.3}, {"date": "2019-07-01", "value": 123.8}, {"date": "2019-08-01", "value": 119.5}, {"date": "2019-09-01", "value": 119.4}, {"date": "2019-10-01", "value": 116.1}, {"date": "2019-11-01", "value": 114.9}, {"date": "2019-12-01", "value": 114.2}, {"date": "2020-01-01", "value": 117.6}, {"date": "2020-02-01", "value": 115.2}, {"date": "2020-03-01", "value": 111.1}, {"date": "2020-04-01", "value": 93.8}, {"date": "2020-05-01", "value": 79.4}, {"date": "2020-06-01", "value": 76.6}, {"date": "2020-07-01", "value": 85.9}, {"date": "2020-08-01", "value": 93.7}, {"date": "2020-09-01", "value": 98.5}, {"date": "2020-10-01", "value": 105.6}, {"date": "2020-11-01", "value": 107.9}, {"date": "2020-12-01", "value": 111.6}, {"date": "2021-01-01", "value": 115.3}, {"date": "2021-02-01", "value": 115.3}, {"date": "2021-03-01", "value": 117.5}, {"date": "2021-04-01", "value": 117.8}, {"date": "2021-05-01", "value": 116.1}, {"date": "2021-06-01", "value": 118.6}, {"date": "2021-07-01", "value": 120.2}, {"date": "2021-08-01", "value": 117.4}, {"date": "2021-09-01", "value": 116.6}, {"date": "2021-10-01", "value": 112.5}, {"date": "2021-11-01", "value": 116.4}, {"date": "2021-12-01", "value": 117.4}, {"date": "2022-01-01", "value": 112.7}, {"date": "2022-02-01", "value": 112.1}, {"date": "2022-03-01", "value": 111.4}, {"date": "2022-04-01", "value": 109.9}, {"date": "2022-05-01", "value": 109.4}, {"date": "2022-06-01", "value": 105.8}, {"date": "2022-07-01", "value": 106.3}, {"date": "2022-08-01", "value": 108.2}, {"date": "2022-09-01", "value": 108.7}, {"date": "2022-10-01", "value": 107.6}, {"date": "2022-11-01", "value": 107.5}, {"date": "2022-12-01", "value": 104.9}, {"date": "2023-01-01", "value": 103.0}, {"date": "2023-02-01", "value": 105.9}, {"date": "2023-03-01", "value": 106.2}, {"date": "2023-04-01", "value": 105.6}, {"date": "2023-05-01", "value": 107.6}, {"date": "2023-06-01", "value": 107.4}, {"date": "2023-07-01", "value": 108.1}, {"date": "2023-08-01", "value": 106.7}, {"date": "2023-09-01", "value": 106.9}, {"date": "2023-10-01", "value": 106.3}, {"date": "2023-11-01", "value": 105.1}, {"date": "2023-12-01", "value": 105.4}, {"date": "2024-01-01", "value": 103.6}, {"date": "2024-02-01", "value": 102.9}, {"date": "2024-03-01", "value": 100.6}, {"date": "2024-04-01", "value": 101.9}, {"date": "2024-05-01", "value": 102.5}, {"date": "2024-06-01", "value": 101.6}, {"date": "2024-07-01", "value": 103.4}, {"date": "2024-08-01", "value": 99.4}, {"date": "2024-09-01", "value": 100.8}, {"date": "2024-10-01", "value": 100.6}, {"date": "2024-11-01", "value": 99.5}, {"date": "2024-12-01", "value": 101.3}, {"date": "2025-01-01", "value": 101.2}, {"date": "2025-02-01", "value": 100.8}, {"date": "2025-03-01", "value": 100.3}, {"date": "2025-04-01", "value": 100.5}, {"date": "2025-05-01", "value": 100.2}, {"date": "2025-06-01", "value": 100.2}, {"date": "2025-07-01", "value": 100.6}, {"date": "2025-08-01", "value": 99.3}, {"date": "2025-09-01", "value": 99.4}, {"date": "2025-10-01", "value": 98.9}, {"date": "2025-11-01", "value": 98.7}, {"date": "2025-12-01", "value": 98.9}, {"date": "2026-01-01", "value": 100.1}, {"date": "2026-02-01", "value": 101.4}, {"date": "2026-03-01", "value": 101.0}];
+    if (!pts.length) return;
+    const series = [{ name: '鉱工業指数 付加価値額生産（鉄鋼業、季節調整済、2020年=100）', color: cssVar('--accent'), points: pts.map(d => ({ y: d.value, label: d.date.slice(2, 7) })) }];
+    renderLineChart(document.getElementById('sector-mini-2-1'), series, {
+      width: 380, height: 130, padR: 40, padT: 8, padB: 20,
+      labelEvery: Math.max(1, Math.floor(pts.length / 4)),
+      yfmt: v => v.toFixed(1),
+      tipfmt: v => v.toLocaleString(),
+      endLabel: (s, last) => last.y.toLocaleString(),
+    });
+  })();
+  (function () {
+    const pts = [{"date": "2024-01-01", "value": 2.4}, {"date": "2024-02-01", "value": 2.6}, {"date": "2024-03-01", "value": 2.7}, {"date": "2024-04-01", "value": 2.8}, {"date": "2024-05-01", "value": 2.8}, {"date": "2024-06-01", "value": 2.6}, {"date": "2024-07-01", "value": 2.7}, {"date": "2024-08-01", "value": 2.5}, {"date": "2024-09-01", "value": 2.5}, {"date": "2024-10-01", "value": 2.4}, {"date": "2024-11-01", "value": 2.4}, {"date": "2024-12-01", "value": 2.2}, {"date": "2025-01-01", "value": 2.3}, {"date": "2025-02-01", "value": 2.4}, {"date": "2025-03-01", "value": 2.6}, {"date": "2025-04-01", "value": 2.7}, {"date": "2025-05-01", "value": 2.6}, {"date": "2025-06-01", "value": 2.5}, {"date": "2025-07-01", "value": 2.4}, {"date": "2025-08-01", "value": 2.6}, {"date": "2025-09-01", "value": 2.6}, {"date": "2025-10-01", "value": 2.6}, {"date": "2025-11-01", "value": 2.4}, {"date": "2025-12-01", "value": 2.4}, {"date": "2026-01-01", "value": 2.6}, {"date": "2026-02-01", "value": 2.6}, {"date": "2026-03-01", "value": 2.8}, {"date": "2026-04-01", "value": 2.7}, {"date": "2026-05-01", "value": 2.6}, {"date": "2026-06-01", "value": 2.5}, {"date": "2026-07-01", "value": 2.4}];
+    if (!pts.length) return;
+    const series = [{ name: '完全失業率（全国・総数）', color: cssVar('--accent'), points: pts.map(d => ({ y: d.value, label: d.date.slice(2, 7) })) }];
+    renderLineChart(document.getElementById('sector-chart-3'), series, {
+      width: 720, height: 160, padR: 60, padT: 10, padB: 22,
+      labelEvery: Math.max(1, Math.floor(pts.length / 6)),
+      yfmt: v => v.toFixed(1),
+      tipfmt: v => v.toLocaleString(),
+      endLabel: (s, last) => last.y.toLocaleString(),
+    });
+  })();
+  (function () {
+    const pts = [{"date": "2015-01-01", "value": 97.9}, {"date": "2015-02-01", "value": 98.0}, {"date": "2015-03-01", "value": 98.4}, {"date": "2015-04-01", "value": 98.8}, {"date": "2015-05-01", "value": 98.8}, {"date": "2015-06-01", "value": 98.7}, {"date": "2015-07-01", "value": 98.5}, {"date": "2015-08-01", "value": 98.6}, {"date": "2015-09-01", "value": 98.5}, {"date": "2015-10-01", "value": 98.6}, {"date": "2015-11-01", "value": 98.6}, {"date": "2015-12-01", "value": 98.6}, {"date": "2016-01-01", "value": 97.9}, {"date": "2016-02-01", "value": 98.0}, {"date": "2016-03-01", "value": 98.3}, {"date": "2016-04-01", "value": 98.5}, {"date": "2016-05-01", "value": 98.4}, {"date": "2016-06-01", "value": 98.4}, {"date": "2016-07-01", "value": 98.1}, {"date": "2016-08-01", "value": 98.2}, {"date": "2016-09-01", "value": 98.0}, {"date": "2016-10-01", "value": 98.2}, {"date": "2016-11-01", "value": 98.2}, {"date": "2016-12-01", "value": 98.0}, {"date": "2017-01-01", "value": 97.6}, {"date": "2017-02-01", "value": 97.7}, {"date": "2017-03-01", "value": 97.9}, {"date": "2017-04-01", "value": 98.3}, {"date": "2017-05-01", "value": 98.5}, {"date": "2017-06-01", "value": 98.3}, {"date": "2017-07-01", "value": 98.2}, {"date": "2017-08-01", "value": 98.6}, {"date": "2017-09-01", "value": 98.5}, {"date": "2017-10-01", "value": 98.8}, {"date": "2017-11-01", "value": 98.8}, {"date": "2017-12-01", "value": 98.8}, {"date": "2018-01-01", "value": 98.3}, {"date": "2018-02-01", "value": 98.5}, {"date": "2018-03-01", "value": 98.7}, {"date": "2018-04-01", "value": 98.9}, {"date": "2018-05-01", "value": 99.0}, {"date": "2018-06-01", "value": 99.0}, {"date": "2018-07-01", "value": 99.0}, {"date": "2018-08-01", "value": 99.4}, {"date": "2018-09-01", "value": 99.4}, {"date": "2018-10-01", "value": 99.8}, {"date": "2018-11-01", "value": 99.8}, {"date": "2018-12-01", "value": 99.7}, {"date": "2019-01-01", "value": 99.4}, {"date": "2019-02-01", "value": 99.7}, {"date": "2019-03-01", "value": 99.8}, {"date": "2019-04-01", "value": 100.2}, {"date": "2019-05-01", "value": 100.1}, {"date": "2019-06-01", "value": 99.9}, {"date": "2019-07-01", "value": 99.8}, {"date": "2019-08-01", "value": 100.2}, {"date": "2019-09-01", "value": 99.9}, {"date": "2019-10-01", "value": 100.3}, {"date": "2019-11-01", "value": 100.4}, {"date": "2019-12-01", "value": 100.5}, {"date": "2020-01-01", "value": 100.2}, {"date": "2020-02-01", "value": 100.2}, {"date": "2020-03-01", "value": 100.3}, {"date": "2020-04-01", "value": 100.2}, {"date": "2020-05-01", "value": 100.3}, {"date": "2020-06-01", "value": 100.1}, {"date": "2020-07-01", "value": 100.2}, {"date": "2020-08-01", "value": 99.9}, {"date": "2020-09-01", "value": 99.7}, {"date": "2020-10-01", "value": 99.8}, {"date": "2020-11-01", "value": 99.7}, {"date": "2020-12-01", "value": 99.5}, {"date": "2021-01-01", "value": 99.7}, {"date": "2021-02-01", "value": 99.8}, {"date": "2021-03-01", "value": 100.0}, {"date": "2021-04-01", "value": 99.3}, {"date": "2021-05-01", "value": 99.6}, {"date": "2021-06-01", "value": 99.5}, {"date": "2021-07-01", "value": 99.8}, {"date": "2021-08-01", "value": 99.9}, {"date": "2021-09-01", "value": 99.8}, {"date": "2021-10-01", "value": 99.8}, {"date": "2021-11-01", "value": 100.0}, {"date": "2021-12-01", "value": 100.0}, {"date": "2022-01-01", "value": 99.9}, {"date": "2022-02-01", "value": 100.4}, {"date": "2022-03-01", "value": 100.8}, {"date": "2022-04-01", "value": 101.3}, {"date": "2022-05-01", "value": 101.5}, {"date": "2022-06-01", "value": 101.6}, {"date": "2022-07-01", "value": 102.1}, {"date": "2022-08-01", "value": 102.4}, {"date": "2022-09-01", "value": 102.7}, {"date": "2022-10-01", "value": 103.2}, {"date": "2022-11-01", "value": 103.6}, {"date": "2022-12-01", "value": 103.9}, {"date": "2023-01-01", "value": 104.2}, {"date": "2023-02-01", "value": 103.6}, {"date": "2023-03-01", "value": 104.0}, {"date": "2023-04-01", "value": 104.8}, {"date": "2023-05-01", "value": 104.7}, {"date": "2023-06-01", "value": 104.8}, {"date": "2023-07-01", "value": 105.2}, {"date": "2023-08-01", "value": 105.3}, {"date": "2023-09-01", "value": 105.2}, {"date": "2023-10-01", "value": 106.0}, {"date": "2023-11-01", "value": 106.0}, {"date": "2023-12-01", "value": 106.1}, {"date": "2024-01-01", "value": 106.0}, {"date": "2024-02-01", "value": 106.2}, {"date": "2024-03-01", "value": 106.5}, {"date": "2024-04-01", "value": 106.4}, {"date": "2024-05-01", "value": 106.7}, {"date": "2024-06-01", "value": 107.0}, {"date": "2024-07-01", "value": 107.4}, {"date": "2024-08-01", "value": 107.9}, {"date": "2024-09-01", "value": 107.3}, {"date": "2024-10-01", "value": 107.9}, {"date": "2024-11-01", "value": 108.3}, {"date": "2024-12-01", "value": 108.6}, {"date": "2025-01-01", "value": 108.7}, {"date": "2025-02-01", "value": 108.5}, {"date": "2025-03-01", "value": 109.1}, {"date": "2025-04-01", "value": 110.0}, {"date": "2025-05-01", "value": 110.5}, {"date": "2025-06-01", "value": 110.3}, {"date": "2025-07-01", "value": 110.5}, {"date": "2025-08-01", "value": 110.6}, {"date": "2025-09-01", "value": 110.0}, {"date": "2025-10-01", "value": 111.0}, {"date": "2025-11-01", "value": 111.4}, {"date": "2025-12-01", "value": 111.1}, {"date": "2026-01-01", "value": 110.9}, {"date": "2026-02-01", "value": 110.5}, {"date": "2026-03-01", "value": 111.0}, {"date": "2026-04-01", "value": 111.7}, {"date": "2026-05-01", "value": 112.0}, {"date": "2026-06-01", "value": 112.2}, {"date": "2026-07-01", "value": 112.6}];
+    if (!pts.length) return;
+    const series = [{ name: 'コアCPI（生鮮食品を除く総合、東京都区部、2020年基準）', color: cssVar('--accent'), points: pts.map(d => ({ y: d.value, label: d.date.slice(2, 7) })) }];
+    renderLineChart(document.getElementById('sector-mini-3-0'), series, {
+      width: 380, height: 130, padR: 40, padT: 8, padB: 20,
+      labelEvery: Math.max(1, Math.floor(pts.length / 4)),
+      yfmt: v => v.toFixed(1),
+      tipfmt: v => v.toLocaleString(),
+      endLabel: (s, last) => last.y.toLocaleString(),
+    });
+  })();
+  (function () {
+    const pts = [{"date": "2015-01-01", "value": 100.3}, {"date": "2015-02-01", "value": 100.3}, {"date": "2015-03-01", "value": 100.5}, {"date": "2015-04-01", "value": 100.5}, {"date": "2015-05-01", "value": 100.7}, {"date": "2015-06-01", "value": 100.6}, {"date": "2015-07-01", "value": 100.2}, {"date": "2015-08-01", "value": 99.5}, {"date": "2015-09-01", "value": 99.1}, {"date": "2015-10-01", "value": 98.4}, {"date": "2015-11-01", "value": 98.4}, {"date": "2015-12-01", "value": 98}, {"date": "2016-01-01", "value": 96.9}, {"date": "2016-02-01", "value": 96.6}, {"date": "2016-03-01", "value": 96.5}, {"date": "2016-04-01", "value": 96.1}, {"date": "2016-05-01", "value": 96.1}, {"date": "2016-06-01", "value": 96.1}, {"date": "2016-07-01", "value": 96}, {"date": "2016-08-01", "value": 95.7}, {"date": "2016-09-01", "value": 95.8}, {"date": "2016-10-01", "value": 95.7}, {"date": "2016-11-01", "value": 96.1}, {"date": "2016-12-01", "value": 96.8}, {"date": "2017-01-01", "value": 97.4}, {"date": "2017-02-01", "value": 97.6}, {"date": "2017-03-01", "value": 97.9}, {"date": "2017-04-01", "value": 98.1}, {"date": "2017-05-01", "value": 98.1}, {"date": "2017-06-01", "value": 98.2}, {"date": "2017-07-01", "value": 98.4}, {"date": "2017-08-01", "value": 98.4}, {"date": "2017-09-01", "value": 98.7}, {"date": "2017-10-01", "value": 99.1}, {"date": "2017-11-01", "value": 99.5}, {"date": "2017-12-01", "value": 99.7}, {"date": "2018-01-01", "value": 100}, {"date": "2018-02-01", "value": 100}, {"date": "2018-03-01", "value": 99.9}, {"date": "2018-04-01", "value": 100.3}, {"date": "2018-05-01", "value": 100.8}, {"date": "2018-06-01", "value": 101.1}, {"date": "2018-07-01", "value": 101.5}, {"date": "2018-08-01", "value": 101.5}, {"date": "2018-09-01", "value": 101.7}, {"date": "2018-10-01", "value": 102.1}, {"date": "2018-11-01", "value": 101.7}, {"date": "2018-12-01", "value": 101.1}, {"date": "2019-01-01", "value": 100.5}, {"date": "2019-02-01", "value": 100.9}, {"date": "2019-03-01", "value": 101.2}, {"date": "2019-04-01", "value": 101.6}, {"date": "2019-05-01", "value": 101.4}, {"date": "2019-06-01", "value": 100.9}, {"date": "2019-07-01", "value": 100.8}, {"date": "2019-08-01", "value": 100.6}, {"date": "2019-09-01", "value": 100.6}, {"date": "2019-10-01", "value": 101.7}, {"date": "2019-11-01", "value": 101.8}, {"date": "2019-12-01", "value": 102}, {"date": "2020-01-01", "value": 102.1}, {"date": "2020-02-01", "value": 101.7}, {"date": "2020-03-01", "value": 100.8}, {"date": "2020-04-01", "value": 99.2}, {"date": "2020-05-01", "value": 98.7}, {"date": "2020-06-01", "value": 99.3}, {"date": "2020-07-01", "value": 99.8}, {"date": "2020-08-01", "value": 99.9}, {"date": "2020-09-01", "value": 99.8}, {"date": "2020-10-01", "value": 99.5}, {"date": "2020-11-01", "value": 99.4}, {"date": "2020-12-01", "value": 99.8}, {"date": "2021-01-01", "value": 100.3}, {"date": "2021-02-01", "value": 100.8}, {"date": "2021-03-01", "value": 101.8}, {"date": "2021-04-01", "value": 103}, {"date": "2021-05-01", "value": 103.6}, {"date": "2021-06-01", "value": 104.3}, {"date": "2021-07-01", "value": 105.4}, {"date": "2021-08-01", "value": 105.6}, {"date": "2021-09-01", "value": 106}, {"date": "2021-10-01", "value": 107.7}, {"date": "2021-11-01", "value": 108.4}, {"date": "2021-12-01", "value": 108.4}, {"date": "2022-01-01", "value": 109.5}, {"date": "2022-02-01", "value": 110.4}, {"date": "2022-03-01", "value": 111.5}, {"date": "2022-04-01", "value": 113.5}, {"date": "2022-05-01", "value": 113.5}, {"date": "2022-06-01", "value": 114.5}, {"date": "2022-07-01", "value": 115.4}, {"date": "2022-08-01", "value": 115.9}, {"date": "2022-09-01", "value": 117}, {"date": "2022-10-01", "value": 118.2}, {"date": "2022-11-01", "value": 119.2}, {"date": "2022-12-01", "value": 119.9}, {"date": "2023-01-01", "value": 120}, {"date": "2023-02-01", "value": 119.7}, {"date": "2023-03-01", "value": 119.8}, {"date": "2023-04-01", "value": 120.4}, {"date": "2023-05-01", "value": 119.6}, {"date": "2023-06-01", "value": 119.6}, {"date": "2023-07-01", "value": 119.7}, {"date": "2023-08-01", "value": 120}, {"date": "2023-09-01", "value": 119.8}, {"date": "2023-10-01", "value": 119.6}, {"date": "2023-11-01", "value": 119.9}, {"date": "2023-12-01", "value": 120.2}, {"date": "2024-01-01", "value": 120.4}, {"date": "2024-02-01", "value": 120.6}, {"date": "2024-03-01", "value": 121}, {"date": "2024-04-01", "value": 121.8}, {"date": "2024-05-01", "value": 122.7}, {"date": "2024-06-01", "value": 123}, {"date": "2024-07-01", "value": 123.6}, {"date": "2024-08-01", "value": 123.2}, {"date": "2024-09-01", "value": 123.6}, {"date": "2024-10-01", "value": 124.2}, {"date": "2024-11-01", "value": 124.6}, {"date": "2024-12-01", "value": 125.1}, {"date": "2025-01-01", "value": 125.5}, {"date": "2025-02-01", "value": 125.8}, {"date": "2025-03-01", "value": 126.2}, {"date": "2025-04-01", "value": 126.6}, {"date": "2025-05-01", "value": 126.5}, {"date": "2025-06-01", "value": 126.4}, {"date": "2025-07-01", "value": 126.7}, {"date": "2025-08-01", "value": 126.4}, {"date": "2025-09-01", "value": 127}, {"date": "2025-10-01", "value": 127.6}, {"date": "2025-11-01", "value": 128}, {"date": "2025-12-01", "value": 128.1}, {"date": "2026-01-01", "value": 128.5}, {"date": "2026-02-01", "value": 128.5}, {"date": "2026-03-01", "value": 129.8}, {"date": "2026-04-01", "value": 133.4}, {"date": "2026-05-01", "value": 134.9}, {"date": "2026-06-01", "value": 135.6}, {"date": "2026-07-01", "value": 135.8}];
+    if (!pts.length) return;
+    const series = [{ name: '企業物価指数（国内企業物価指数、総平均、2020年=100）', color: cssVar('--accent'), points: pts.map(d => ({ y: d.value, label: d.date.slice(2, 7) })) }];
+    renderLineChart(document.getElementById('sector-mini-3-1'), series, {
+      width: 380, height: 130, padR: 40, padT: 8, padB: 20,
+      labelEvery: Math.max(1, Math.floor(pts.length / 4)),
+      yfmt: v => v.toFixed(1),
+      tipfmt: v => v.toLocaleString(),
+      endLabel: (s, last) => last.y.toLocaleString(),
+    });
+  })();
+  (function () {
+    const pts = [{"date": "2015-01-01", "value": 95.6}, {"date": "2015-02-01", "value": 95.7}, {"date": "2015-03-01", "value": 96.3}, {"date": "2015-04-01", "value": 96}, {"date": "2015-05-01", "value": 96.1}, {"date": "2015-06-01", "value": 96}, {"date": "2015-07-01", "value": 96.2}, {"date": "2015-08-01", "value": 96.1}, {"date": "2015-09-01", "value": 95.9}, {"date": "2015-10-01", "value": 95.9}, {"date": "2015-11-01", "value": 96.2}, {"date": "2015-12-01", "value": 96.2}, {"date": "2016-01-01", "value": 95.8}, {"date": "2016-02-01", "value": 95.8}, {"date": "2016-03-01", "value": 96.4}, {"date": "2016-04-01", "value": 96.2}, {"date": "2016-05-01", "value": 96.1}, {"date": "2016-06-01", "value": 96.1}, {"date": "2016-07-01", "value": 96.3}, {"date": "2016-08-01", "value": 96.2}, {"date": "2016-09-01", "value": 96.2}, {"date": "2016-10-01", "value": 96.3}, {"date": "2016-11-01", "value": 96.5}, {"date": "2016-12-01", "value": 96.6}, {"date": "2017-01-01", "value": 96.3}, {"date": "2017-02-01", "value": 96.4}, {"date": "2017-03-01", "value": 97.2}, {"date": "2017-04-01", "value": 96.9}, {"date": "2017-05-01", "value": 96.9}, {"date": "2017-06-01", "value": 96.8}, {"date": "2017-07-01", "value": 96.9}, {"date": "2017-08-01", "value": 96.9}, {"date": "2017-09-01", "value": 96.9}, {"date": "2017-10-01", "value": 97.2}, {"date": "2017-11-01", "value": 97.4}, {"date": "2017-12-01", "value": 97.6}, {"date": "2018-01-01", "value": 97.1}, {"date": "2018-02-01", "value": 97.4}, {"date": "2018-03-01", "value": 98}, {"date": "2018-04-01", "value": 98}, {"date": "2018-05-01", "value": 97.8}, {"date": "2018-06-01", "value": 97.9}, {"date": "2018-07-01", "value": 98.2}, {"date": "2018-08-01", "value": 98.2}, {"date": "2018-09-01", "value": 98.2}, {"date": "2018-10-01", "value": 98.5}, {"date": "2018-11-01", "value": 98.7}, {"date": "2018-12-01", "value": 98.7}, {"date": "2019-01-01", "value": 98.2}, {"date": "2019-02-01", "value": 98.3}, {"date": "2019-03-01", "value": 99}, {"date": "2019-04-01", "value": 98.8}, {"date": "2019-05-01", "value": 98.7}, {"date": "2019-06-01", "value": 98.6}, {"date": "2019-07-01", "value": 98.6}, {"date": "2019-08-01", "value": 98.6}, {"date": "2019-09-01", "value": 98.6}, {"date": "2019-10-01", "value": 100.6}, {"date": "2019-11-01", "value": 100.7}, {"date": "2019-12-01", "value": 100.7}, {"date": "2020-01-01", "value": 100.7}, {"date": "2020-02-01", "value": 100.6}, {"date": "2020-03-01", "value": 100.6}, {"date": "2020-04-01", "value": 99.4}, {"date": "2020-05-01", "value": 98.8}, {"date": "2020-06-01", "value": 99.3}, {"date": "2020-07-01", "value": 99.7}, {"date": "2020-08-01", "value": 99.7}, {"date": "2020-09-01", "value": 99.9}, {"date": "2020-10-01", "value": 100.2}, {"date": "2020-11-01", "value": 100.5}, {"date": "2020-12-01", "value": 100.6}, {"date": "2021-01-01", "value": 100}, {"date": "2021-02-01", "value": 100.4}, {"date": "2021-03-01", "value": 101}, {"date": "2021-04-01", "value": 100.6}, {"date": "2021-05-01", "value": 100.4}, {"date": "2021-06-01", "value": 100.5}, {"date": "2021-07-01", "value": 100.9}, {"date": "2021-08-01", "value": 100.7}, {"date": "2021-09-01", "value": 100.6}, {"date": "2021-10-01", "value": 101}, {"date": "2021-11-01", "value": 101.3}, {"date": "2021-12-01", "value": 101.7}, {"date": "2022-01-01", "value": 101.1}, {"date": "2022-02-01", "value": 101.2}, {"date": "2022-03-01", "value": 102}, {"date": "2022-04-01", "value": 102.1}, {"date": "2022-05-01", "value": 102.1}, {"date": "2022-06-01", "value": 102.2}, {"date": "2022-07-01", "value": 102.5}, {"date": "2022-08-01", "value": 102.3}, {"date": "2022-09-01", "value": 102.5}, {"date": "2022-10-01", "value": 102.8}, {"date": "2022-11-01", "value": 103}, {"date": "2022-12-01", "value": 103.2}, {"date": "2023-01-01", "value": 102.8}, {"date": "2023-02-01", "value": 103.1}, {"date": "2023-03-01", "value": 103.9}, {"date": "2023-04-01", "value": 104.3}, {"date": "2023-05-01", "value": 104.4}, {"date": "2023-06-01", "value": 104}, {"date": "2023-07-01", "value": 104.7}, {"date": "2023-08-01", "value": 104.8}, {"date": "2023-09-01", "value": 104.9}, {"date": "2023-10-01", "value": 105.6}, {"date": "2023-11-01", "value": 105.9}, {"date": "2023-12-01", "value": 106}, {"date": "2024-01-01", "value": 105.5}, {"date": "2024-02-01", "value": 105.7}, {"date": "2024-03-01", "value": 106.5}, {"date": "2024-04-01", "value": 107.7}, {"date": "2024-05-01", "value": 107.7}, {"date": "2024-06-01", "value": 107.8}, {"date": "2024-07-01", "value": 108.2}, {"date": "2024-08-01", "value": 108.3}, {"date": "2024-09-01", "value": 108.1}, {"date": "2024-10-01", "value": 109.2}, {"date": "2024-11-01", "value": 109.5}, {"date": "2024-12-01", "value": 109.6}, {"date": "2025-01-01", "value": 109.1}, {"date": "2025-02-01", "value": 109.2}, {"date": "2025-03-01", "value": 110.1}, {"date": "2025-04-01", "value": 111}, {"date": "2025-05-01", "value": 111}, {"date": "2025-06-01", "value": 110.8}, {"date": "2025-07-01", "value": 111.1}, {"date": "2025-08-01", "value": 111.3}, {"date": "2025-09-01", "value": 111.4}, {"date": "2025-10-01", "value": 112.2}, {"date": "2025-11-01", "value": 112.5}, {"date": "2025-12-01", "value": 112.5}, {"date": "2026-01-01", "value": 112}, {"date": "2026-02-01", "value": 112.2}, {"date": "2026-03-01", "value": 113.7}, {"date": "2026-04-01", "value": 115}, {"date": "2026-05-01", "value": 115}, {"date": "2026-06-01", "value": 114.6}, {"date": "2026-07-01", "value": 115.1}];
+    if (!pts.length) return;
+    const series = [{ name: '企業向けサービス価格指数（基本分類指数、総平均、2020年=100）', color: cssVar('--accent'), points: pts.map(d => ({ y: d.value, label: d.date.slice(2, 7) })) }];
+    renderLineChart(document.getElementById('sector-mini-3-2'), series, {
+      width: 380, height: 130, padR: 40, padT: 8, padB: 20,
+      labelEvery: Math.max(1, Math.floor(pts.length / 4)),
+      yfmt: v => v.toFixed(1),
+      tipfmt: v => v.toLocaleString(),
+      endLabel: (s, last) => last.y.toLocaleString(),
+    });
+  })();
+  (function () {
+    const pts = [{"date": "2015-01-01", "value": 97.0}, {"date": "2015-04-01", "value": 97.5}, {"date": "2015-07-01", "value": 97.7}, {"date": "2015-10-01", "value": 97.9}, {"date": "2016-01-01", "value": 98.2}, {"date": "2016-04-01", "value": 98.1}, {"date": "2016-07-01", "value": 97.9}, {"date": "2016-10-01", "value": 98.0}, {"date": "2017-01-01", "value": 97.9}, {"date": "2017-04-01", "value": 98.0}, {"date": "2017-07-01", "value": 98.3}, {"date": "2017-10-01", "value": 98.2}, {"date": "2018-01-01", "value": 98.3}, {"date": "2018-04-01", "value": 98.0}, {"date": "2018-07-01", "value": 97.8}, {"date": "2018-10-01", "value": 97.8}, {"date": "2019-01-01", "value": 98.5}, {"date": "2019-04-01", "value": 98.5}, {"date": "2019-07-01", "value": 98.5}, {"date": "2019-10-01", "value": 99.5}, {"date": "2020-01-01", "value": 99.7}, {"date": "2020-04-01", "value": 100.1}, {"date": "2020-07-01", "value": 100.0}, {"date": "2020-10-01", "value": 100.1}, {"date": "2021-01-01", "value": 99.8}, {"date": "2021-04-01", "value": 99.9}, {"date": "2021-07-01", "value": 100.0}, {"date": "2021-10-01", "value": 100.0}, {"date": "2022-01-01", "value": 100.3}, {"date": "2022-04-01", "value": 100.0}, {"date": "2022-07-01", "value": 100.1}, {"date": "2022-10-01", "value": 101.8}, {"date": "2023-01-01", "value": 102.9}, {"date": "2023-04-01", "value": 104.8}, {"date": "2023-07-01", "value": 106.2}, {"date": "2023-10-01", "value": 106.8}, {"date": "2024-01-01", "value": 106.4}, {"date": "2024-04-01", "value": 108.6}, {"date": "2024-07-01", "value": 109.1}, {"date": "2024-10-01", "value": 109.9}, {"date": "2025-01-01", "value": 110.3}, {"date": "2025-04-01", "value": 112.1}, {"date": "2025-07-01", "value": 112.9}, {"date": "2025-10-01", "value": 113.7}, {"date": "2026-01-01", "value": 113.9}, {"date": "2026-04-01", "value": 114.9}];
+    if (!pts.length) return;
+    const series = [{ name: 'GDPデフレーター（国内総生産(支出側)、季節調整系列、2020暦年基準）', color: cssVar('--accent'), points: pts.map(d => ({ y: d.value, label: d.date.slice(2, 7) })) }];
+    renderLineChart(document.getElementById('sector-mini-3-3'), series, {
+      width: 380, height: 130, padR: 40, padT: 8, padB: 20,
+      labelEvery: Math.max(1, Math.floor(pts.length / 4)),
+      yfmt: v => v.toFixed(1),
+      tipfmt: v => v.toLocaleString(),
+      endLabel: (s, last) => last.y.toLocaleString(),
+    });
+  })();
+  (function () {
+    const pts = [{"date": "2024-01-01", "value": 1243088.6}, {"date": "2024-02-01", "value": 1238711.1}, {"date": "2024-03-01", "value": 1244308.1}, {"date": "2024-04-01", "value": 1259989.0}, {"date": "2024-05-01", "value": 1258886.6}, {"date": "2024-06-01", "value": 1257442.0}, {"date": "2024-07-01", "value": 1256913.9}, {"date": "2024-08-01", "value": 1254835.1}, {"date": "2024-09-01", "value": 1251704.7}, {"date": "2024-10-01", "value": 1250064.1}, {"date": "2024-11-01", "value": 1254927.1}, {"date": "2024-12-01", "value": 1257603.6}, {"date": "2025-01-01", "value": 1259458.4}, {"date": "2025-02-01", "value": 1253231.2}, {"date": "2025-03-01", "value": 1254612.5}, {"date": "2025-04-01", "value": 1266178.3}, {"date": "2025-05-01", "value": 1267043.0}, {"date": "2025-06-01", "value": 1268127.6}, {"date": "2025-07-01", "value": 1269611.5}, {"date": "2025-08-01", "value": 1271230.3}, {"date": "2025-09-01", "value": 1270845.5}, {"date": "2025-10-01", "value": 1270197.5}, {"date": "2025-11-01", "value": 1276686.6}, {"date": "2025-12-01", "value": 1278911.5}, {"date": "2026-01-01", "value": 1279060.1}, {"date": "2026-02-01", "value": 1274737.8}, {"date": "2026-03-01", "value": 1279503.8}, {"date": "2026-04-01", "value": 1295620.4}, {"date": "2026-05-01", "value": 1298090.1}, {"date": "2026-06-01", "value": 1296125.0}, {"date": "2026-07-01", "value": 1297007.4}];
+    if (!pts.length) return;
+    const series = [{ name: 'マネーストックM2（平残）', color: cssVar('--accent'), points: pts.map(d => ({ y: d.value, label: d.date.slice(2, 7) })) }];
+    renderLineChart(document.getElementById('sector-chart-4'), series, {
+      width: 720, height: 160, padR: 60, padT: 10, padB: 22,
+      labelEvery: Math.max(1, Math.floor(pts.length / 6)),
+      yfmt: v => v.toFixed(0),
+      tipfmt: v => v.toLocaleString(),
+      endLabel: (s, last) => last.y.toLocaleString(),
+    });
+  })();
+  (function () {
+    const pts = [{"date": "2015-01-01", "value": 2753859}, {"date": "2015-02-01", "value": 2752617}, {"date": "2015-03-01", "value": 2821182}, {"date": "2015-04-01", "value": 3003275}, {"date": "2015-05-01", "value": 3043476}, {"date": "2015-06-01", "value": 3130770}, {"date": "2015-07-01", "value": 3228211}, {"date": "2015-08-01", "value": 3229269}, {"date": "2015-09-01", "value": 3321941}, {"date": "2015-10-01", "value": 3388877}, {"date": "2015-11-01", "value": 3437218}, {"date": "2015-12-01", "value": 3463793}, {"date": "2016-01-01", "value": 3551030}, {"date": "2016-02-01", "value": 3550415}, {"date": "2016-03-01", "value": 3626050}, {"date": "2016-04-01", "value": 3808364}, {"date": "2016-05-01", "value": 3818397}, {"date": "2016-06-01", "value": 3927119}, {"date": "2016-07-01", "value": 4024578}, {"date": "2016-08-01", "value": 4009981}, {"date": "2016-09-01", "value": 4075081}, {"date": "2016-10-01", "value": 4138966}, {"date": "2016-11-01", "value": 4176573}, {"date": "2016-12-01", "value": 4263922}, {"date": "2017-01-01", "value": 4352054}, {"date": "2017-02-01", "value": 4309696}, {"date": "2017-03-01", "value": 4362634}, {"date": "2017-04-01", "value": 4562398}, {"date": "2017-05-01", "value": 4559954}, {"date": "2017-06-01", "value": 4594854}, {"date": "2017-07-01", "value": 4650692}, {"date": "2017-08-01", "value": 4663075}, {"date": "2017-09-01", "value": 4711205}, {"date": "2017-10-01", "value": 4738791}, {"date": "2017-11-01", "value": 4725834}, {"date": "2017-12-01", "value": 4741265}, {"date": "2018-01-01", "value": 4772595}, {"date": "2018-02-01", "value": 4716382}, {"date": "2018-03-01", "value": 4759328}, {"date": "2018-04-01", "value": 4920203}, {"date": "2018-05-01", "value": 4929691}, {"date": "2018-06-01", "value": 4933638}, {"date": "2018-07-01", "value": 4976398}, {"date": "2018-08-01", "value": 4983868}, {"date": "2018-09-01", "value": 4988216}, {"date": "2018-10-01", "value": 5016198}, {"date": "2018-11-01", "value": 5013302}, {"date": "2018-12-01", "value": 4970034}, {"date": "2019-01-01", "value": 4997797}, {"date": "2019-02-01", "value": 4930980}, {"date": "2019-03-01", "value": 4942027}, {"date": "2019-04-01", "value": 5073520}, {"date": "2019-05-01", "value": 5108086}, {"date": "2019-06-01", "value": 5129912}, {"date": "2019-07-01", "value": 5160145}, {"date": "2019-08-01", "value": 5125110}, {"date": "2019-09-01", "value": 5138266}, {"date": "2019-10-01", "value": 5171008}, {"date": "2019-11-01", "value": 5176305}, {"date": "2019-12-01", "value": 5127767}, {"date": "2020-01-01", "value": 5141329}, {"date": "2020-02-01", "value": 5106311}, {"date": "2020-03-01", "value": 5078486}, {"date": "2020-04-01", "value": 5189225}, {"date": "2020-05-01", "value": 5308787}, {"date": "2020-06-01", "value": 5440233}, {"date": "2020-07-01", "value": 5667600}, {"date": "2020-08-01", "value": 5715919}, {"date": "2020-09-01", "value": 5871952}, {"date": "2020-10-01", "value": 6012845}, {"date": "2020-11-01", "value": 6029293}, {"date": "2020-12-01", "value": 6065491}, {"date": "2021-01-01", "value": 6114206}, {"date": "2021-02-01", "value": 6106078}, {"date": "2021-03-01", "value": 6133816}, {"date": "2021-04-01", "value": 6448961}, {"date": "2021-05-01", "value": 6499142}, {"date": "2021-06-01", "value": 6480471}, {"date": "2021-07-01", "value": 6541081}, {"date": "2021-08-01", "value": 6569573}, {"date": "2021-09-01", "value": 6557964}, {"date": "2021-10-01", "value": 6607426}, {"date": "2021-11-01", "value": 6590000}, {"date": "2021-12-01", "value": 6570831}, {"date": "2022-01-01", "value": 6627169}, {"date": "2022-02-01", "value": 6571737}, {"date": "2022-03-01", "value": 6621323}, {"date": "2022-04-01", "value": 6874736}, {"date": "2022-05-01", "value": 6800213}, {"date": "2022-06-01", "value": 6734841}, {"date": "2022-07-01", "value": 6722218}, {"date": "2022-08-01", "value": 6597138}, {"date": "2022-09-01", "value": 6341934}, {"date": "2022-10-01", "value": 6152627}, {"date": "2022-11-01", "value": 6168203}, {"date": "2022-12-01", "value": 6172224}, {"date": "2023-01-01", "value": 6376936}, {"date": "2023-02-01", "value": 6464403}, {"date": "2023-03-01", "value": 6557809}, {"date": "2023-04-01", "value": 6759281}, {"date": "2023-05-01", "value": 6727323}, {"date": "2023-06-01", "value": 6669938}, {"date": "2023-07-01", "value": 6633513}, {"date": "2023-08-01", "value": 6674477}, {"date": "2023-09-01", "value": 6698608}, {"date": "2023-10-01", "value": 6706127}, {"date": "2023-11-01", "value": 6715329}, {"date": "2023-12-01", "value": 6654863}, {"date": "2024-01-01", "value": 6680019}, {"date": "2024-02-01", "value": 6616688}, {"date": "2024-03-01", "value": 6662400}, {"date": "2024-04-01", "value": 6898964}, {"date": "2024-05-01", "value": 6788243}, {"date": "2024-06-01", "value": 6711098}, {"date": "2024-07-01", "value": 6701436}, {"date": "2024-08-01", "value": 6711832}, {"date": "2024-09-01", "value": 6694463}, {"date": "2024-10-01", "value": 6688723}, {"date": "2024-11-01", "value": 6697481}, {"date": "2024-12-01", "value": 6585240}, {"date": "2025-01-01", "value": 6511079}, {"date": "2025-02-01", "value": 6499369}, {"date": "2025-03-01", "value": 6458519}, {"date": "2025-04-01", "value": 6569773}, {"date": "2025-05-01", "value": 6560120}, {"date": "2025-06-01", "value": 6479525}, {"date": "2025-07-01", "value": 6438964}, {"date": "2025-08-01", "value": 6437775}, {"date": "2025-09-01", "value": 6281080}, {"date": "2025-10-01", "value": 6165980}, {"date": "2025-11-01", "value": 6126869}, {"date": "2025-12-01", "value": 5941943}, {"date": "2026-01-01", "value": 5894035}, {"date": "2026-02-01", "value": 5809326}, {"date": "2026-03-01", "value": 5707875}, {"date": "2026-04-01", "value": 5829256}, {"date": "2026-05-01", "value": 5757634}, {"date": "2026-06-01", "value": 5592039}, {"date": "2026-07-01", "value": 5549259}];
+    if (!pts.length) return;
+    const series = [{ name: 'マネタリーベース平均残高', color: cssVar('--accent'), points: pts.map(d => ({ y: d.value, label: d.date.slice(2, 7) })) }];
+    renderLineChart(document.getElementById('sector-mini-4-0'), series, {
+      width: 380, height: 130, padR: 40, padT: 8, padB: 20,
+      labelEvery: Math.max(1, Math.floor(pts.length / 4)),
+      yfmt: v => v.toFixed(0),
+      tipfmt: v => v.toLocaleString(),
+      endLabel: (s, last) => last.y.toLocaleString(),
+    });
+  })();
+
+  document.querySelectorAll('.tabs-block').forEach(block => {
+    block.addEventListener('click', ev => {
+      const btn = ev.target.closest('.tab-btn');
+      if (!btn) return;
+      const id = btn.dataset.tab;
+      block.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      block.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === id));
+    });
+  });
+})();
+</script>
+</body>
+</html>
